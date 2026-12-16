@@ -1,0 +1,114 @@
+{
+  "version" : 1,
+  "plugin" : "tcp-check",
+  "module" : "linux_metric_tcp_check",
+  "script" : {
+    "name" : "linux_metric_tcp_check.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Puerto"
+      },
+      {
+        "prefix" : "-t",
+        "descr" : "Timeout",
+        "default" : "2"
+      }
+    ],
+    "tip" : "Este script permite validar si hay conectividad con un determinado puerto TCP. Sus parámetros de ejecución son:\n\ncnm@cnm:/opt/cnm-sp/tcp_check/xagent/base# ./linux_metrisc_tcp_check.pl\nlinux_metric_tcp_check.pl. 1.0\n\nlinux_metric_tcp_check.pl -n IP -p port [-t timeout]\nlinux_metric_tcp_check.pl -h  : Ayuda\n\n-n    IP/Host \n-p    Port\n-t    Timeout\n"
+  },
+  "defaults" : {
+    "apptype" : "IPSERV.WWW",
+    "range" : "tcp-check"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_004010",
+      "description" : "TIEMPO DE RESPUESTA DEL PUERTO 80/TCP",
+      "items" : "T (segs)",
+      "vlabel" : "T(segs)",
+      "values" : {
+        "-p" : "80"
+      },
+      "monitors" : [
+        {
+          "monitor" : "s_xagt_004010-edf8e3ca",
+          "cause" : "RESPUESTA LENTA EN PUERTO 80/TCP",
+          "expr" : "v1>1",
+          "severity" : "2",
+          "tip" : "Monitor que genera una alerta si el tiempo de respuesta del puerto 80/TCP es superior a 1 segundo."
+        }
+      ],
+      "tip" : "Métrica que monitoriza el tiempo qde respuesta del  puerto TCP/80"
+    },
+    {
+      "subtype" : "xagt_004011",
+      "description" : "ESTADO DEL PUERTO 80/TCP",
+      "tag" : "002",
+      "esp" : "MAP(1)(1,0,0)|MAP(2)(0,1,0)|MAP(3)(0,0,1)",
+      "items" : "Ok(1)|Unknown(2)|Nok(3)",
+      "vlabel" : "T(hours)",
+      "mtype" : "STD_SOLID",
+      "values" : {
+        "-p" : "80"
+      },
+      "monitors" : [
+        {
+          "monitor" : "s_xagt_004011-097d9815",
+          "cause" : "ERROR EN PUERTO 80/TCP",
+          "expr" : "v3=1",
+          "tip" : "Monitor que genera una alerta si el estado del puerto 80/TCP es Nok."
+        }
+      ],
+      "tip" : "Métrica que monitorizaestado del puerto 80/TCP. Puede tener tres valores: Ok(1), Unknown(2) y Nok(3)."
+    },
+    {
+      "subtype" : "xagt_004012",
+      "description" : "TIEMPO DE RESPUESTA DEL PUERTO 443/TCP",
+      "items" : "T (segs)",
+      "vlabel" : "T(segs)",
+      "values" : {
+        "-p" : "443"
+      },
+      "monitors" : [
+        {
+          "monitor" : "s_xagt_004012-edf8e3ca",
+          "cause" : "RESPUESTA LENTA EN PUERTO 443/TCP",
+          "expr" : "v1>1",
+          "severity" : "2",
+          "tip" : "Monitor que genera una alerta si el tiempo de respuesta del puerto 443/TCP es superior a 1 segundo."
+        }
+      ],
+      "tip" : "Métrica que monitoriza el tiempo qde respuesta del  pueerto 443/TCP"
+    },
+    {
+      "subtype" : "xagt_004013",
+      "description" : "ESTADO DEL PUERTO 443/TCP",
+      "tag" : "002",
+      "esp" : "MAP(1)(1,0,0)|MAP(2)(0,1,0)|MAP(3)(0,0,1)",
+      "items" : "Ok(1)|Unknown(2)|Nok(3)",
+      "vlabel" : "T(hours)",
+      "mtype" : "STD_SOLID",
+      "values" : {
+        "-p" : "443"
+      },
+      "monitors" : [
+        {
+          "monitor" : "s_xagt_004013-edf8e3ca",
+          "cause" : "ERROR EN PUERTO 443/TCP",
+          "expr" : "v3=1",
+          "tip" : "Monitor que genera una alerta si el estado del puerto 443/TCP es Nok."
+        }
+      ],
+      "tip" : "Métrica que monitorizaastado  del puerto 443/TCP. Puede tener tres valores: Ok(1), Unknown(2) y Nok3)."
+    }
+  ]
+}
