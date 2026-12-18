@@ -3,99 +3,105 @@
 # NAME:  wmi-check
 #
 # DESCRIPTION:
-# Obtiene valores de los contadores WMI de un equipo WIndows remoto
+# Check of the assistant for the WMI metrics and applications (myrange "wmi-check,..."):
+# does the remote Windows answer WMI with these credentials?
+# It asks Win32_OperatingSystem for OSType with CNMScripts::WMIc (impacket wmiquery.py), the
+# same module and client that the WMI scripts of cnm-sp use. Before, it used CNMScripts::WMI
+# (/usr/bin/wmic), which the Debian 11 and 13 appliances do not have: it always gave 0.
 #
 # CALLING SAMPLE:
-# wmi-check -n 1.1.1.1 -d dominio -u user -p pwd  [-v]
+# wmi-check -n 1.1.1.1 -u user -p pwd [-d domain] [-v]
+# wmi-check -n 1.1.1.1 -u domain/user -p pwd
 # wmi-check -h  : Ayuda
 #
 # INPUT (PARAMS):
 # a. -n  :  IP remota
-# b. -d  :  Dominio
-# c. -u  :  Usuario WMI
-# d. -p  :  Clave
-# e. -c  :  Clase wmi
-# f. -i  :  Indice (iid) para la Clase wmi (Si aplica)
+# b. -u  :  Usuario WMI (domain/user o domain\user, como los scripts WMI)
+# c. -p  :  Clave
+# d. -d  :  Dominio
+# -c, -i and -f are accepted and not used (a myrange with all the parameters of a WMI
+# script does not make this check fail). Another option is written on stderr by getopts.
 #
 # OUTPUT (STDOUT):
-# <200.ALG> State = 3
-# <200.AeLookupSvc> State = 3
-# <200.AppIDSvc> State = 3
-# <200.AppMgmt> State = 3
-# <200.Appinfo> State = 1
-# ...
+# First line: 1 if the equipment answers WMI with OSType, 0 if not (the assistant reads it:
+# ProvisionLite.pm, prov_device_app_metrics_xagent). With -v, after it, what happened.
 #
 # OUTPUT (STDERR):
-# Error info, warnings etc... If verbose also debug info.
+# Nothing (the assistant and the engine take any output on stderr as an error).
 #
 # EXIT CODE:
-#  0: OK
-# -1: System error
-# >0: Script error
+#  0: always (the result is the first line)
 #--------------------------------------------------------------------------------------
 use lib '/opt/crawler/bin/';
 use strict;
 use Getopt::Std;
-use Data::Dumper;
-use Stdout;
-use CNMScripts::WMI;
+use CNMScripts::WMIc;
 
-#--------------------------------------------------------------------------------------
-my $counters;
-
-#--------------------------------------------------------------------------------------
 #--------------------------------------------------------------------------------------
 my @fpth = split ('/',$0,10);
-my @fname = split ('\.',$fpth[$#fpth],10);
-my $VERSION="1.0";
+my $VERSION="2.0";
 
 my $USAGE = <<USAGE;
 wmi-check $VERSION
 
-$fpth[$#fpth] -n IP -u user -p pwd [-d domain] [-i Name]
-$fpth[$#fpth] -n IP -u domain/user -p pwd [-i Name]
+$fpth[$#fpth] -n IP -u user -p pwd [-d domain] [-v]
+$fpth[$#fpth] -n IP -u domain/user -p pwd
 $fpth[$#fpth] -h  : Ayuda
 
 -n    IP remota
--u    user
+-u    user (o domain/user)
 -p    pwd
 -d    Dominio
--i    Index Propiedad para indexar las instancias. Por defecto es Name.
+-v    Verbose (despues de la primera linea)
 -h    Ayuda
--v    Verbose
 
-$fpth[$#fpth] -n 1.1.1.1 -u user -p xxx
-$fpth[$#fpth] -n 1.1.1.1 -u user -p xxx -d miDominio
-$fpth[$#fpth] -n 1.1.1.1 -u user -p xxx -i Name
+Primera linea: 1 si el equipo responde por WMI, 0 si no.
 USAGE
 
 #--------------------------------------------------------------------------------------
-#--------------------------------------------------------------------------------------
 my %opts=();
-getopts("hvn:u:p:d:c:i:",\%opts);
+getopts("hvn:u:p:d:c:i:f:",\%opts);
 
-if ($opts{h}) { die $USAGE;}
-my $ip = $opts{n} || die $USAGE;
-my $user = $opts{u} || die $USAGE;
-my $pwd = $opts{p} || die $USAGE;
-my $domain='';
-if ($user=~/(\S+)\/(\S+)/) { $user = $1; $domain = $2; }
-
-#my $property_index = 'Name';
-my $property_index = '';
-if (exists $opts{i}) {$property_index = $opts{i}; }
+if ($opts{h}) { print $USAGE; exit 0; }
+my $ip = $opts{n} || '';
+my $user = $opts{u} || '';
+my $pwd = $opts{p} || '';
+if (($ip eq '') || ($user eq '') || ($pwd eq '')) { print "0\n"; print $USAGE if ($opts{v}); exit 0; }
+my $domain = (exists $opts{d}) ? $opts{d} : '';
+# As the WMI scripts (linux_metric_wmi_services.pl): domain/user or domain\user
+if ($user=~/(\S+)\/(\S+)/) { $user = $2; $domain = $1; }
+elsif ($user=~/(\S+)\\(\S+)/) { $user = $2; $domain = $1; }
 
 #--------------------------------------------------------------------------------------
-my $rc=0;
-my $wmi = CNMScripts::WMI->new('host'=>$ip, 'user'=>$user, 'pwd'=>$pwd, 'domain'=>$domain);
+# The query, in a .wsql file of the directory of CNMScripts::WMIc (working_dir); if it is not
+# there or says something else, it is written again
+#--------------------------------------------------------------------------------------
+my $WSQL_FILE = 'wmi-check_Win32_OperatingSystem.wsql';
+my $WSQL = 'SELECT OSType FROM Win32_OperatingSystem';
 
+my $rc = 0;
+my @info = ();
+my $wmi = CNMScripts::WMIc->new('host'=>$ip, 'user'=>$user, 'pwd'=>$pwd, 'domain'=>$domain);
 my ($ok,$lapse) = $wmi->check_tcp_port($ip,'135',5);
-if ($ok) { 
-
-	$counters = $wmi->get_wmi_counters("'SELECT OSType FROM Win32_OperatingSystem'", $property_index);
-	if (exists $counters->[0]->{'OSType'}) { $rc=1; }
+if (! $ok) { push @info, "puerto 135 de $ip: sin respuesta en 5 s"; }
+else {
+	my $path = $wmi->working_dir().'/'.$WSQL_FILE;
+	my $now = '';
+	if (open(my $fh, '<', $path)) { local $/; $now = <$fh>; close($fh); }
+	if ((! defined $now) || ($now ne "$WSQL\n")) {
+		if (open(my $fh, '>', $path)) { print $fh "$WSQL\n"; close($fh); }
+		else { push @info, "no se puede escribir $path: $!"; }
+	}
+	my $counters = $wmi->get_wmi_counters($WSQL_FILE);
+	if ((ref($counters) eq 'ARRAY') && (scalar(@$counters) > 0) && (defined $counters->[0]{'OSType'}) && ($counters->[0]{'OSType'} ne '')) {
+		$rc = 1;
+		push @info, "OSType=$counters->[0]{'OSType'}";
+	}
+	else {
+		push @info, 'sin OSType: err_num='.$wmi->err_num().' err_str='.$wmi->err_str();
+	}
 }
+
 print "$rc\n";
-#print Dumper($counters);
-
-
+if ($opts{v}) { print "$_\n" foreach (@info); }
+exit 0;
