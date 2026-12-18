@@ -27,8 +27,8 @@ $CFG_MONITOR_AGENT[]=array(
 	'proxy_type' => 'linux',
 	'info' => '',
 	'lapse' => '300',
-	'include' => '1',
-	'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
+	'include' => '0',
+	'myrange' => '',
 );
 $CFG_MONITOR_AGENT[]=array(
 	'subtype' => 'xagt_004510',
@@ -57,7 +57,7 @@ $CFG_MONITOR_AGENT[]=array(
 	'proxy_type' => 'linux',
 	'info' => '',
 	'lapse' => '300',
-	'include' => '1',
-	'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
+	'include' => '0',
+	'myrange' => '',
 );
 ?>

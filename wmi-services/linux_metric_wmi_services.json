@@ -44,9 +44,7 @@
     "items" : "Running(1)|Unknown(2)|Stopped(3)|Start Pending(4)|Stop Pending(5)|Continue Pending(6)|Pause Pending(7)|Paused(8)",
     "vlabel" : "Num",
     "mtype" : "STD_SOLID",
-    "include" : "1",
-    "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
-    "range" : "wmi-check"
+    "include" : "0"
   },
   "metrics" : [
     {

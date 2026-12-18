@@ -7,7 +7,7 @@
             'params' => '[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',      'params_descr' => '',
             'script' => 'linux_metric_wmi_perfOS.pl',         'severity' => '1',
             'cfg' => '1',  'custom' => '0',  'get_iid' => '0',  'proxy'=>1, 'proxy_type'=>'linux',
-            'info' => '',  'lapse' => 300,   'include'=>1,
+            'info' => '',  'lapse' => 300,   'include'=>0,
 				'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
       );
       $CFG_MONITOR_AGENT[]=array(
@@ -18,7 +18,7 @@
             'params' => '[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',      'params_descr' => '',
             'script' => 'linux_metric_wmi_perfOS.pl',         'severity' => '1',
             'cfg' => '1',  'custom' => '0',  'get_iid' => '0',  'proxy'=>1, 'proxy_type'=>'linux',
-            'info' => '',  'lapse' => 300,   'include'=>1,
+            'info' => '',  'lapse' => 300,   'include'=>0,
 				'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
       );
       $CFG_MONITOR_AGENT[]=array(
@@ -29,7 +29,7 @@
             'params' => '[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',      'params_descr' => '',
             'script' => 'linux_metric_wmi_perfOS.pl',         'severity' => '1',
             'cfg' => '1',  'custom' => '0',  'get_iid' => '0',  'proxy'=>1, 'proxy_type'=>'linux',
-            'info' => '',  'lapse' => 300,   'include'=>1,
+            'info' => '',  'lapse' => 300,   'include'=>0,
 				'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
       );
       $CFG_MONITOR_AGENT[]=array(
@@ -40,7 +40,7 @@
             'params' => '[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',      'params_descr' => '',
             'script' => 'linux_metric_wmi_perfOS.pl',         'severity' => '1',
             'cfg' => '1',  'custom' => '0',  'get_iid' => '0',  'proxy'=>1, 'proxy_type'=>'linux',
-            'info' => '',  'lapse' => 300,   'include'=>1,
+            'info' => '',  'lapse' => 300,   'include'=>0,
 				'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
       );
       $CFG_MONITOR_AGENT[]=array(
@@ -51,7 +51,7 @@
             'params' => '[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',      'params_descr' => '',
             'script' => 'linux_metric_wmi_perfOS.pl',         'severity' => '1',
             'cfg' => '1',  'custom' => '0',  'get_iid' => '0',  'proxy'=>1, 'proxy_type'=>'linux',
-            'info' => '',  'lapse' => 300,   'include'=>1,
+            'info' => '',  'lapse' => 300,   'include'=>0,
 				'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
       );
       $CFG_MONITOR_AGENT[]=array(
@@ -62,7 +62,7 @@
             'params' => '[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',      'params_descr' => '',
             'script' => 'linux_metric_wmi_perfOS.pl',         'severity' => '1',
             'cfg' => '1',  'custom' => '0',  'get_iid' => '0',  'proxy'=>1, 'proxy_type'=>'linux',
-            'info' => '',  'lapse' => 300,   'include'=>1,
+            'info' => '',  'lapse' => 300,   'include'=>0,
 				'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
       );
       $CFG_MONITOR_AGENT[]=array(
@@ -73,7 +73,7 @@
             'params' => '[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',      'params_descr' => '',
             'script' => 'linux_metric_wmi_perfOS.pl',         'severity' => '1',
             'cfg' => '1',  'custom' => '0',  'get_iid' => '0',  'proxy'=>1, 'proxy_type'=>'linux',
-            'info' => '',  'lapse' => 300,   'include'=>1,
+            'info' => '',  'lapse' => 300,   'include'=>0,
 				'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
       );
       $CFG_MONITOR_AGENT[]=array(
@@ -84,7 +84,7 @@
             'params' => '[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',      'params_descr' => '',
             'script' => 'linux_metric_wmi_perfOS.pl',         'severity' => '1',
             'cfg' => '1',  'custom' => '0',  'get_iid' => '0',  'proxy'=>1, 'proxy_type'=>'linux',
-            'info' => '',  'lapse' => 300,   'include'=>1,
+            'info' => '',  'lapse' => 300,   'include'=>0,
 				'myrange' => 'wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]',
       );
 ?>
