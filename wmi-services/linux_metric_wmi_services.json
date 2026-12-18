@@ -1,0 +1,80 @@
+{
+  "version" : 1,
+  "plugin" : "wmi-services",
+  "module" : "linux_metric_wmi_services",
+  "script" : {
+    "name" : "linux_metric_wmi_services.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User",
+        "default" : "$sec.wmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret",
+        "default" : "$sec.wmi.pwd"
+      },
+      {
+        "prefix" : "-i",
+        "descr" : "Indice",
+        "value" : "Name",
+        "default" : "Name"
+      },
+      {
+        "prefix" : "-f",
+        "descr" : "Filtro"
+      }
+    ],
+    "tip" : "Este script permite obtener los procesos y servicios arrancados en el equipo. Un ejemplo de ejecución es:\ncnm@cnm:/opt/cnm/xagent/base# ./linux_metric_wmi_services.pl -h\nlinux_metric_wmi_services.pl 1.0\n\nlinux_metric_wmi_services.pl -n IP -u user -p pwd [-d domain] [-i Name]\nlinux_metric_wmi_services.pl -n IP -u domain/user -p pwd [-i Name]\nlinux_metric_wmi_services.pl -h  : Ayuda\n\n-n    IP remota\n-u    user\n-p    pwd\n-d    Dominio\n-i    Index Propiedad para indexar las instancias. Por defecto es Name.\n-f    Filtro sobre la consulta WSQL aplicado sobre el indice\n-h    Ayuda\n\nlinux_metric_wmi_services.pl -n 1.1.1.1 -u user -p xxx\nlinux_metric_wmi_services.pl -n 1.1.1.1 -u user -p xxx -d miDominio\nlinux_metric_wmi_services.pl -n 1.1.1.1 -u user -p xxx -i Name -f TermService\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "defaults" : {
+    "apptype" : "SO.WINDOWS",
+    "esp" : "MAP(1)(1,0,0,0,0,0,0,0)|MAP(2)(0,1,0,0,0,0,0,0)|MAP(3)(0,0,1,0,0,0,0,0)|MAP(4)(0,0,0,1,0,0,0,0)|MAP(5)(0,0,0,0,1,0,0,0)|MAP(6)(0,0,0,0,0,1,0,0)|MAP(7)(0,0,0,0,0,0,1,0)|MAP(8)(0,0,0,0,0,0,0,1)",
+    "items" : "Running(1)|Unknown(2)|Stopped(3)|Start Pending(4)|Stop Pending(5)|Continue Pending(6)|Pause Pending(7)|Paused(8)",
+    "vlabel" : "Num",
+    "mtype" : "STD_SOLID",
+    "include" : "1",
+    "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+    "range" : "wmi-check"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_004511",
+      "description" : "WMI - SERVICIO SNMP",
+      "tag" : "200.SNMP",
+      "values" : {
+        "-f" : "SNMP"
+      },
+      "tip" : "Métrica que monitoriza el estado de los servicios de un equipo Windows a partir del atributo <strong>State</strong> definido en la clase WMI <a target=\"_blank\" title=\"Win32_Service\" href=\"http://msdn.microsoft.com/en-us/library/aa394418(v=vs.85).aspx\"><strong>Win32_Service</strong></a>, válida para sistemas Windows.\nSe trata de una métrica sin instancias, esto significa que hay que especificar la instancia a monitorizar que en este caso es el nombre del servicio (SNMP)."
+    },
+    {
+      "subtype" : "xagt_004510",
+      "description" : "WMI - SERVICIO",
+      "tag" : "200",
+      "cfg" : "2",
+      "disabled" : [
+        "-f"
+      ],
+      "monitors" : [
+        {
+          "monitor" : "s_xagt_004510-fe72798a",
+          "cause" : "SERVICIO PARADO",
+          "expr" : "v3=1",
+          "tip" : "Monitor para la métrica \"WMI - SERVICIO xxx\" que genera una alerta de severidad ROJA cuando se cumple la expresión: v3=1 que equivale a Stopped(3)=1"
+        }
+      ],
+      "tip" : "Métrica que monitoriza el estado de los servicios de un equipo Windows a partir del atributo <strong>State</strong> definido en la clase WMI <a target=\"_blank\" title=\"Win32_Service\" href=\"http://msdn.microsoft.com/en-us/library/aa394418(v=vs.85).aspx\"><strong>Win32_Service</strong></a>, válida para sistemas Windows.\nSe trata de una métrica con instancias, esto permite que el sistema identifique las instancias disponibles (en este caso los servicios) del equipo amonitorizar."
+    }
+  ]
+}

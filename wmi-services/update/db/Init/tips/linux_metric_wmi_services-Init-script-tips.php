@@ -1,8 +1,13 @@
 <?php
-      $TIPS[]=array(
-         'id_ref' => 'linux_metric_wmi_services.pl',  'tip_type' => 'script', 'url' => '',
-         'date' => '',     'tip_class' => 1, 'name' => 'Descripcion',
-         'descr' => 'Este script permite obtener los procesos y servicios arrancados en el equipo. Un ejemplo de ejecución es:
+// Generado por cnm-control plugin build: no editar; se cambia el descriptor (.json)
+$TIPS[]=array(
+	'id_ref' => 'linux_metric_wmi_services.pl',
+	'tip_type' => 'script',
+	'url' => '',
+	'date' => '',
+	'tip_class' => '1',
+	'name' => 'Descripcion',
+	'descr' => 'Este script permite obtener los procesos y servicios arrancados en el equipo. Un ejemplo de ejecución es:
 cnm@cnm:/opt/cnm/xagent/base# ./linux_metric_wmi_services.pl -h
 linux_metric_wmi_services.pl 1.0
 
@@ -22,6 +27,5 @@ linux_metric_wmi_services.pl -n 1.1.1.1 -u user -p xxx
 linux_metric_wmi_services.pl -n 1.1.1.1 -u user -p xxx -d miDominio
 linux_metric_wmi_services.pl -n 1.1.1.1 -u user -p xxx -i Name -f TermService
 ',
-      );
-
+);
 ?>

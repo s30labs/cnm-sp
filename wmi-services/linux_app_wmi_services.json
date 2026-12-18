@@ -1,0 +1,44 @@
+{
+  "version" : 2,
+  "plugin" : "wmi-services",
+  "module" : "linux_app_wmi_services",
+  "script" : {
+    "name" : "linux_app_wmi_services.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User",
+        "default" : "$sec.wmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret",
+        "default" : "$sec.wmi.pwd"
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Este escript muestra los servicios definidos en el equipo Windows a partir de los datos proporcionados por la clase WMI Win32_Service. Sus parámetros de ejecución son:<br>\ncnm@cnm:/opt/cnm/xagent/base# ./linux_app_wmi_services.pl -h<br>\nlinux_app_wmi_services.pl 1.0<br>\n<br>\nlinux_app_wmi_services.pl -n IP -u user -p pwd [-d domain]<br>\nlinux_app_wmi_services.pl -n IP -u domain/user -p pwd<br>\nlinux_app_wmi_services.pl -h  : Ayuda<br>\n<br>\n-n    IP remota<br>\n-u    user<br>\n-p    pwd<br>\n-d    Dominio<br>\n-h    Ayuda<br>\n"
+  },
+  "apps" : [
+    {
+      "aname" : "app_get_services",
+      "name" : "OBTENER LOS SERVICIOS WINDOWS",
+      "subtype" : "Win",
+      "apptype" : "SO.WINDOWS",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "platform" : "win",
+      "range" : "wmi-check",
+      "tip" : "Obtiene los servicios definidos en la maquina Windows"
+    }
+  ]
+}
