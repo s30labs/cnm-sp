@@ -1,0 +1,6 @@
+#!/bin/bash
+# Generado por cnm-control plugin build: no editar; se cambia el descriptor (.json)
+# El pack pack-mssql usa scripts de otros plugins: sin ellos y sus parametros en la base, no se instala.
+n=$(mysql -N -B onm -e "SELECT COUNT(*) FROM cfg_script_param WHERE script='linux_metric_wmi_services.pl' AND hparam IN ('0bc9fccf','16edb13f','3a5cb0f8','c056e50e','d073067f')") || { echo "pre-install pack-mssql: no se puede consultar la base"; exit 1; }
+[ "$n" = "5" ] || { echo "pre-install pack-mssql: faltan en la base el script linux_metric_wmi_services.pl o sus parametros ($n de 5): hay que instalar antes el plugin wmi-services"; exit 1; }
+exit 0

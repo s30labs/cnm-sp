@@ -1,0 +1,52 @@
+{
+  "version": 3,
+  "plugin": "pack-mssql",
+  "module": "linux_metric_wmi_services",
+  "usa": "wmi-services",
+  "defaults": {
+    "apptype": "SO.WINDOWS",
+    "items": "Running(1)|Unknown(2)|Stopped(3)|Start Pending(4)|Stop Pending(5)|Continue Pending(6)|Pause Pending(7)|Paused(8)",
+    "esp": "MAP(1)(1,0,0,0,0,0,0,0)|MAP(2)(0,1,0,0,0,0,0,0)|MAP(3)(0,0,1,0,0,0,0,0)|MAP(4)(0,0,0,1,0,0,0,0)|MAP(5)(0,0,0,0,1,0,0,0)|MAP(6)(0,0,0,0,0,1,0,0)|MAP(7)(0,0,0,0,0,0,1,0)|MAP(8)(0,0,0,0,0,0,0,1)",
+    "vlabel": "Num",
+    "mtype": "STD_SOLID",
+    "include": "1"
+  },
+  "metrics": [
+    {
+      "subtype": "custom_562367a7",
+      "description": "Service MSSQLSERVER",
+      "tag": "200.MSSQLSERVER",
+      "values": {
+        "-f": "MSSQLSERVER"
+      },
+      "tip": "Estado del servicio Windows <strong>MSSQLSERVER</strong> (SQL Server: el motor de base de datos de la instancia predeterminada), a partir del atributo <strong>State</strong> de la clase WMI <strong>Win32_Service</strong>.\nMétrica sin instancias: el servicio es el del parámetro -f. Valores: Running(1), Unknown(2), Stopped(3), Start Pending(4), Stop Pending(5), Continue Pending(6), Pause Pending(7) y Paused(8)."
+    },
+    {
+      "subtype": "custom_f8c1eeae",
+      "description": "Service SQLSERVERAGENT",
+      "tag": "200.SQLSERVERAGENT",
+      "values": {
+        "-f": "SQLSERVERAGENT"
+      },
+      "tip": "Estado del servicio Windows <strong>SQLSERVERAGENT</strong> (Agente SQL Server: los trabajos programados de la instancia predeterminada), a partir del atributo <strong>State</strong> de la clase WMI <strong>Win32_Service</strong>.\nMétrica sin instancias: el servicio es el del parámetro -f. Valores: Running(1), Unknown(2), Stopped(3), Start Pending(4), Stop Pending(5), Continue Pending(6), Pause Pending(7) y Paused(8)."
+    },
+    {
+      "subtype": "custom_4ad39c04",
+      "description": "Service SQLWriter",
+      "tag": "200.SQLWriter",
+      "values": {
+        "-f": "SQLWriter"
+      },
+      "tip": "Estado del servicio Windows <strong>SQLWriter</strong> (SQL Server VSS Writer: las copias de seguridad con instantáneas de volumen (VSS)), a partir del atributo <strong>State</strong> de la clase WMI <strong>Win32_Service</strong>.\nMétrica sin instancias: el servicio es el del parámetro -f. Valores: Running(1), Unknown(2), Stopped(3), Start Pending(4), Stop Pending(5), Continue Pending(6), Pause Pending(7) y Paused(8)."
+    },
+    {
+      "subtype": "custom_2af281c9",
+      "description": "Service MsDtsServer130",
+      "tag": "200.MsDtsServer130",
+      "values": {
+        "-f": "MsDtsServer130"
+      },
+      "tip": "Estado del servicio Windows <strong>MsDtsServer130</strong> (SQL Server Integration Services 13.0 (SQL Server 2016)), a partir del atributo <strong>State</strong> de la clase WMI <strong>Win32_Service</strong>.\nMétrica sin instancias: el servicio es el del parámetro -f. Valores: Running(1), Unknown(2), Stopped(3), Start Pending(4), Stop Pending(5), Continue Pending(6), Pause Pending(7) y Paused(8)."
+    }
+  ]
+}
