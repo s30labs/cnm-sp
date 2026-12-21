@@ -12,6 +12,7 @@
 # CALLING SAMPLE:
 # wmi-check -n 1.1.1.1 -u user -p pwd [-d domain] [-v]
 # wmi-check -n 1.1.1.1 -u domain/user -p pwd
+# wmi-check -n 1.1.1.1 -u user -p pwd -l FILE   (phase 1 of the assistant: the services)
 # wmi-check -h  : Ayuda
 #
 # INPUT (PARAMS):
@@ -19,12 +20,23 @@
 # b. -u  :  Usuario WMI (domain/user o domain\user, como los scripts WMI)
 # c. -p  :  Clave
 # d. -d  :  Dominio
+# e. -l  :  File of candidates (phase 1 of the assistant; cnm-docs, PROY-CNM-Metricas-Nuevas-Plan
+#           4.5): one line per candidate metric of linux_metric_wmi_services.pl, its subtype and
+#           its parameters that are not secret, separated by tabs (subtype<TAB>-i=Name<TAB>-f=X).
+#           The engine writes it (ProvisionLite::Candidates) when the myrange of the family has
+#           [-l;Candidatas;$cnm.candidatas;0]. Then the check is one query of the services of the
+#           candidates (WHERE Name='A' OR Name='B' ...; measured in wwcnmprd03: 2 s up to 300
+#           services, 7 s the whole list), and it prints after the first line the subtypes whose
+#           service is in the equipment, compared without case (WQL does so, and Windows returns
+#           its own form of the name). Only the candidates with -i Name (or without -i) count.
 # -c, -i and -f are accepted and not used (a myrange with all the parameters of a WMI
 # script does not make this check fail). Another option is written on stderr by getopts.
 #
 # OUTPUT (STDOUT):
 # First line: 1 if the equipment answers WMI with OSType, 0 if not (the assistant reads it:
-# ProvisionLite.pm, prov_device_app_metrics_xagent). With -v, after it, what happened.
+# ProvisionLite.pm, prov_device_app_metrics_xagent). With -l and some service to ask, 1 if the
+# query of the services answers (even without rows), 0 if not; and, after it, one line per
+# subtype that applies. With -v, at the end, what happened.
 #
 # OUTPUT (STDERR):
 # Nothing (the assistant and the engine take any output on stderr as an error).
@@ -39,7 +51,7 @@ use CNMScripts::WMIc;
 
 #--------------------------------------------------------------------------------------
 my @fpth = split ('/',$0,10);
-my $VERSION="2.0";
+my $VERSION="2.1";
 
 my $USAGE = <<USAGE;
 wmi-check $VERSION
@@ -52,6 +64,7 @@ $fpth[$#fpth] -h  : Ayuda
 -u    user (o domain/user)
 -p    pwd
 -d    Dominio
+-l    Fichero de candidatas (fase 1 del asistente): servicios
 -v    Verbose (despues de la primera linea)
 -h    Ayuda
 
@@ -60,7 +73,7 @@ USAGE
 
 #--------------------------------------------------------------------------------------
 my %opts=();
-getopts("hvn:u:p:d:c:i:f:",\%opts);
+getopts("hvn:u:p:d:c:i:f:l:",\%opts);
 
 if ($opts{h}) { print $USAGE; exit 0; }
 my $ip = $opts{n} || '';
@@ -73,14 +86,45 @@ if ($user=~/(\S+)\/(\S+)/) { $user = $2; $domain = $1; }
 elsif ($user=~/(\S+)\\(\S+)/) { $user = $2; $domain = $1; }
 
 #--------------------------------------------------------------------------------------
+# Phase 1: the candidates (-l). %SVC: lc(service) => [ subtypes ]; %FORM: lc(service) => the
+# name as written in the first candidate that has it. A service with a quote is
+# left out (it would break the query); it is said with -v.
+#--------------------------------------------------------------------------------------
+my (%SVC,%FORM)=();
+my @info = ();
+if (defined $opts{l}) {
+	if (open(my $fh, '<', $opts{l})) {
+		while (my $line = <$fh>) {
+			chomp $line;
+			my ($st,@kv) = split(/\t/, $line);
+			next if ((! defined $st) || ($st !~ /^\w+$/));
+			my %p = map { /^(-\w+)=(.*)$/ ? ($1=>$2) : () } @kv;
+			next if ((defined $p{'-i'}) && (lc($p{'-i'}) ne 'name'));
+			next if ((! defined $p{'-f'}) || ($p{'-f'} eq ''));
+			if ($p{'-f'} =~ /'/) { push @info, "candidata $st: servicio con comilla, no se pregunta"; next; }
+			push @{$SVC{lc($p{'-f'})}}, $st;
+			$FORM{lc($p{'-f'})} = $p{'-f'} if (! exists $FORM{lc($p{'-f'})});
+		}
+		close($fh);
+	}
+	else { push @info, "no se puede leer $opts{l}: $!"; }
+}
+
+#--------------------------------------------------------------------------------------
 # The query, in a .wsql file of the directory of CNMScripts::WMIc (working_dir); if it is not
-# there or says something else, it is written again
+# there or says something else, it is written again (through a temporary file and a rename, so
+# that two checks at the same time do not read half a file)
 #--------------------------------------------------------------------------------------
 my $WSQL_FILE = 'wmi-check_Win32_OperatingSystem.wsql';
 my $WSQL = 'SELECT OSType FROM Win32_OperatingSystem';
+if (%SVC) {
+	# Each service once, as written in the first definition that has it (WQL compares without case)
+	$WSQL_FILE = 'wmi-check_Win32_Service.wsql';
+	$WSQL = 'SELECT Name,State FROM Win32_Service WHERE '.join(' OR ', map { "Name='$FORM{$_}'" } sort keys %SVC);
+}
 
 my $rc = 0;
-my @info = ();
+my @found = ();
 my $wmi = CNMScripts::WMIc->new('host'=>$ip, 'user'=>$user, 'pwd'=>$pwd, 'domain'=>$domain);
 my ($ok,$lapse) = $wmi->check_tcp_port($ip,'135',5);
 if (! $ok) { push @info, "puerto 135 de $ip: sin respuesta en 5 s"; }
@@ -89,19 +133,36 @@ else {
 	my $now = '';
 	if (open(my $fh, '<', $path)) { local $/; $now = <$fh>; close($fh); }
 	if ((! defined $now) || ($now ne "$WSQL\n")) {
-		if (open(my $fh, '>', $path)) { print $fh "$WSQL\n"; close($fh); }
+		my $tmp = "$path.$$";
+		if (open(my $fh, '>', $tmp)) { print $fh "$WSQL\n"; close($fh); rename($tmp, $path) or push @info, "no se puede escribir $path: $!"; }
 		else { push @info, "no se puede escribir $path: $!"; }
 	}
-	my $counters = $wmi->get_wmi_counters($WSQL_FILE);
-	if ((ref($counters) eq 'ARRAY') && (scalar(@$counters) > 0) && (defined $counters->[0]{'OSType'}) && ($counters->[0]{'OSType'} ne '')) {
-		$rc = 1;
-		push @info, "OSType=$counters->[0]{'OSType'}";
+	if (%SVC) {
+		# The services of the candidates: indexed by Name, as linux_metric_wmi_services.pl
+		my $counters = $wmi->get_wmi_counters($WSQL_FILE, 'Name');
+		if ($wmi->err_num() == 0) {
+			$rc = 1;
+			my %there = map { lc($_) => 1 } keys %{ (ref($counters) eq 'HASH') ? $counters : {} };
+			foreach my $s (sort keys %SVC) { push @found, @{$SVC{$s}} if ($there{$s}); }
+			push @info, scalar(keys %SVC).' servicios preguntados, '.scalar(keys %there).' en el equipo';
+		}
+		else {
+			push @info, 'sin respuesta a los servicios: err_num='.$wmi->err_num().' err_str='.$wmi->err_str();
+		}
 	}
 	else {
-		push @info, 'sin OSType: err_num='.$wmi->err_num().' err_str='.$wmi->err_str();
+		my $counters = $wmi->get_wmi_counters($WSQL_FILE);
+		if ((ref($counters) eq 'ARRAY') && (scalar(@$counters) > 0) && (defined $counters->[0]{'OSType'}) && ($counters->[0]{'OSType'} ne '')) {
+			$rc = 1;
+			push @info, "OSType=$counters->[0]{'OSType'}";
+		}
+		else {
+			push @info, 'sin OSType: err_num='.$wmi->err_num().' err_str='.$wmi->err_str();
+		}
 	}
 }
 
 print "$rc\n";
+print "$_\n" foreach (sort @found);
 if ($opts{v}) { print "$_\n" foreach (@info); }
 exit 0;

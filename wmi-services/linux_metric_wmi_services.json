@@ -51,6 +51,13 @@
       "subtype" : "xagt_004511",
       "description" : "WMI - SERVICIO SNMP",
       "tag" : "200.SNMP",
+      "range" : "wmi-check",
+      "range_params" : [
+        "-n",
+        "-u",
+        "-p"
+      ],
+      "candidates" : "1",
       "values" : {
         "-f" : "SNMP"
       },

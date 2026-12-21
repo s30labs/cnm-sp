@@ -28,7 +28,7 @@ $CFG_MONITOR_AGENT[]=array(
 	'info' => '',
 	'lapse' => '300',
 	'include' => '0',
-	'myrange' => '',
+	'myrange' => 'wmi-check,[-n;IP;;2]:[-u;User;$sec.wmi.user;0]:[-p;Clave;$sec.wmi.pwd;1]:[-l;Candidatas;$cnm.candidatas;0]',
 );
 $CFG_MONITOR_AGENT[]=array(
 	'subtype' => 'xagt_004510',
