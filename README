@@ -9,11 +9,7 @@ sp-lang:	Script para cambiar el idioma de los  SP (en|es)
 El resto de directorios se corresponden con cada SP:
 
 apache-mod_status
-icmp-dual
 ssl-certs
-vmware-performance
-vmware-vminfo
-vmware-vsphere-cli-distrib-5.5.0
 wmi-class
 wmi-disk
 wmi-EventLog
