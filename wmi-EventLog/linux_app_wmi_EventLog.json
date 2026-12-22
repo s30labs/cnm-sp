@@ -1,0 +1,42 @@
+{
+  "version" : 2,
+  "plugin" : "wmi-EventLog",
+  "module" : "linux_app_wmi_EventLog",
+  "script" : {
+    "name" : "linux_app_wmi_EventLog.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User",
+        "default" : "$sec.wmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret",
+        "default" : "$sec.wmi.pwd"
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Este escript permite obtener los registros del visor de eventos de WIndows mediante la clase WMI Win32_NTLogEvent. Sus parámetros de ejecución son:<br>\ncnm@cnm:/opt/cnm/xagent/base# ./linux_app_wmi_EventLog.pl -h<br>\nlinux_app_wmi_EventLog.pl 1.0<br>\n<br>\nlinux_app_wmi_EventLog.pl -n IP -u user -p pwd [-d domain] [-i index]<br>\nlinux_app_wmi_EventLog.pl -n IP -u domain/user -p pwd [-d domain] [-i index]<br>\nlinux_app_wmi_EventLog.pl -h  : Ayuda<br>\n<br>\n-n    IP remota<br>\n-u    user<br>\n-p    pwd<br>\n-d    Dominio<br>\n-i    Indice de busqueda. Valor del campo RecordNumber a pertir del cual se obtienen los datos<br>\n"
+  },
+  "apps" : [
+    {
+      "aname" : "app_get_event_log",
+      "name" : "OBTENER ENTRADAS DEL VISOR DE EVENTOS",
+      "subtype" : "Win",
+      "apptype" : "SO.WINDOWS",
+      "platform" : "win",
+      "tip" : "Obtiene las entradas especificadas del visor de eventos de Windows. Válido para sistemas Windows"
+    }
+  ]
+}

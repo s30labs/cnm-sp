@@ -1,0 +1,45 @@
+{
+  "version" : 2,
+  "plugin" : "wmi-process",
+  "module" : "linux_app_wmi_process",
+  "script" : {
+    "name" : "linux_app_wmi_process.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User",
+        "default" : "$sec.wmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret",
+        "default" : "$sec.wmi.pwd"
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Este escript muestra los procesos en curso en un host Windows a partir de los datos proporcionados por la clase WMI Win32_Process. Sus parámetros de ejecución n:<br>\ncnm@cnm:/opt/cnm/xagent/base# ./linux_app_wmi_process.pl -h<br>\nlinux_app_wmi_process.pl 1.0<br>\n<br>\nlinux_app_wmi_process.pl -n IP -u user -p pwd [-d domain]<br>\nlinux_app_wmi_process.pl -n IP -u domain/user -p pwd<br>\nlinux_app_wmi_process.pl -h  : Ayuda<br>\n<br>\n-n    IP remota<br>\n-u    user<br>\n-p    pwd<br>\n-d    Dominio<br>\n-h    Ayuda<br>\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "apps" : [
+    {
+      "aname" : "app_get_win32_process",
+      "name" : "OBTENER LOS PROCESOS WINDOWS",
+      "subtype" : "Win",
+      "apptype" : "SO.WINDOWS",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "platform" : "win",
+      "range" : "wmi-check",
+      "tip" : "Obtiene los procesos en curso en una maquina Windows"
+    }
+  ]
+}

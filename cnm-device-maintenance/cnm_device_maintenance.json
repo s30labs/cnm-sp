@@ -1,0 +1,28 @@
+{
+  "version" : 1,
+  "plugin" : "cnm-device-maintenance",
+  "module" : "cnm_device_maintenance",
+  "script" : {
+    "name" : "cnm_device_maintenance.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-dir-base",
+        "descr" : "Base dir for calendar files",
+        "value" : "/cfg"
+      },
+      {
+        "prefix" : "-custom-field",
+        "descr" : "Device custom field name",
+        "value" : "CNM-MAINTENANCE"
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Para definir periodos complejos de mantenimiento, se pueden definir ficheros de calendario en formato JSON para cada dispositvo. Este script comprueba para cada uno de ellos si el dispositivo esta en el estado correcto.\n\n cnm-device-maintenance.pl [-log-level info|debug] [-log-mode 1|2|3] [-dir-base /cfg] [-custom-field CNM-MAINTENANCE] [-v]\n cnm-device-maintenance.pl -dir-base /cfg/1234 -custom-field my_custom_field\n cnm-device-maintenance.pl -help\n\n -help : Help\n -v    : Verbose mode\n -log-level : info|debug\n -log-mode : 1 => syslog | 2 => stdout | 3 => both\n -dir-base : /cfg (default)\n -custom-field : CNM-MAINTENANCE (default)\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

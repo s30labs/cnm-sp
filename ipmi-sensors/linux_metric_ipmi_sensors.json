@@ -1,0 +1,181 @@
+{
+  "version" : 1,
+  "plugin" : "ipmi-sensors",
+  "module" : "linux_metric_ipmi_sensors",
+  "script" : {
+    "name" : "linux_metric_ipmi_sensors.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "Usuario",
+        "default" : "$sec.ipmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "default" : "$sec.ipmi.pwd"
+      },
+      {
+        "prefix" : "-t",
+        "descr" : "Timeout en segundos",
+        "default" : "2"
+      },
+      {
+        "prefix" : "-s",
+        "descr" : "Tipo de sensor"
+      },
+      {
+        "prefix" : "-r",
+        "descr" : "Versión IPMI"
+      }
+    ],
+    "tip" : "Este script obtiene la información que reporta un equipo a través de IPMI.\n\nlinux_metric_ipmi_sensors.pl v1.0\n\nlinux_metric_ipmi_sensors.pl -n IP/Host -u Usuario -p Clave [-t timeout] [-r revision] [-s tipo de sensor]\nlinux_metric_ipmi_sensors.pl -h\n\n-n    Host (Nombre a resolver)\n-t \tTimeout (opcional)\n-b\t\tGenera alerta azul\n-r    Versión IPMI. Las opciones posibles son 1.5 y 2.0. Por defecto se hace con 1.5\n-u    Nombre de usuario\n-p    Clave\n-h    Ayuda\n-s    Tipo de sensor. En caso de no indicarlo devuelve todos. Los sensores disponibles son:\n      - temperature\n      - voltage\n      - current\n      - fan\n      - physical_security\n      - platform_security_violation_attempt\n      - processor\n      - power_supply\n      - power_unit\n      - memory\n      - drive_slot\n      - system_firmware_progress\n      - event_logging_disabled\n      - system_event\n      - critical_interrupt\n      - module_board\n      - slot_connector\n      - watchdog2\n      - entity_presence\n      - management_subsystem_health\n      - battery\n      - fru_state\n      - cable_interconnect\n      - boot_error\n      - button_switch\n      - system_acpi_power_state\n"
+  },
+  "defaults" : {
+    "apptype" : "HW.IPMI",
+    "include" : "1",
+    "range" : "ipmi_sensors-check",
+    "range_params" : [
+      "-n",
+      "-u",
+      "-p"
+    ]
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_004030",
+      "description" : "IPMI - TEMPERATURA",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]:[-t;Timeout;2;0]",
+      "items" : "Temperatura",
+      "vlabel" : "ºC",
+      "nparams" : "6",
+      "cfg" : "2",
+      "myrange" : "ipmi_sensors-check,[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]",
+      "disabled" : [
+        "-s",
+        "-r"
+      ],
+      "tip" : "Métrica que representa la temperatura del equipo reportada por IPMI"
+    },
+    {
+      "subtype" : "xagt_004031",
+      "description" : "IPMI - ESTADO DE LA CAJA",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]:[-t;Timeout;2;0]",
+      "tag" : "005",
+      "esp" : "MAPS('ok')(1,0)|MAPS('general chassis intrusion')(0,1)",
+      "iptab" : "0",
+      "items" : "Cerrado|Abierto",
+      "vlabel" : "Estado",
+      "mtype" : "STD_SOLID",
+      "nparams" : "6",
+      "myrange" : "ipmi_sensors-check,[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]",
+      "disabled" : [
+        "-s",
+        "-r"
+      ],
+      "monitors" : [
+        {
+          "monitor" : "monitor=s_xagt_004031-64b4e1fc",
+          "cause" : "INTRUSIÓN DE EQUIPO",
+          "expr" : "v2=1",
+          "hide" : "1",
+          "tip" : "Monitor para la métrica \"ESTADO DE LA CAJA\" que genera una alerta de severidad ROJA cuando la caja ha sido abierta"
+        }
+      ],
+      "tip" : "Métrica que representa si la caja del equipo ha sido abierta o no"
+    },
+    {
+      "subtype" : "xagt_004032",
+      "description" : "IPMI - VENTILADOR",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]:[-t;Timeout;2;0]",
+      "tag" : "004",
+      "items" : "RPM",
+      "vlabel" : "RPM",
+      "nparams" : "6",
+      "cfg" : "2",
+      "myrange" : "ipmi_sensors-check,[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]",
+      "disabled" : [
+        "-s",
+        "-r"
+      ],
+      "tip" : "Métrica que representa la velocidad de los ventiladores del equipo reportada por IPMI"
+    },
+    {
+      "subtype" : "xagt_004033",
+      "description" : "IPMI - VOLTAJE",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]:[-t;Timeout;2;0]",
+      "tag" : "002",
+      "items" : "V",
+      "vlabel" : "V",
+      "nparams" : "6",
+      "cfg" : "2",
+      "myrange" : "ipmi_sensors-check,[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]",
+      "disabled" : [
+        "-s",
+        "-r"
+      ],
+      "tip" : "Métrica que representa los voltajes del equipo reportada por IPMI"
+    },
+    {
+      "subtype" : "xagt_004034",
+      "description" : "IPMI - ESTADO DEL SERVICIO",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]:[-t;Timeout;2;0]",
+      "tag" : "100",
+      "esp" : "MAP(1)(1,0)|MAP(0)(0,1)",
+      "iptab" : "0",
+      "items" : "Ok|Nook",
+      "vlabel" : "Estado",
+      "mtype" : "STD_SOLID",
+      "nparams" : "6",
+      "myrange" : "ipmi_sensors-check,[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]",
+      "disabled" : [
+        "-s",
+        "-r"
+      ],
+      "monitors" : [
+        {
+          "monitor" : "monitor=s_xagt_004034-64b4e1fc",
+          "cause" : "EQUIPO NO RESPONDE A IPMI",
+          "expr" : "v2=1",
+          "hide" : "1",
+          "tip" : "Monitor para la métrica \"ESTADO DEL SERVICIO\" que genera una alerta de severidad ROJA cuando el servicio IPMI no responde"
+        }
+      ],
+      "tip" : "Métrica que representa si el servicio IPMI funciona en el equipo"
+    },
+    {
+      "subtype" : "xagt_004035",
+      "description" : "IPMI - ESTADO DEL DISPOSITIVO",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]:[-t;Timeout;2;0]",
+      "tag" : "200",
+      "esp" : "MAP(1)(0,0,1)|MAP(2)(0,1,0)|MAP(0)(1,0,0)",
+      "iptab" : "0",
+      "items" : "Encendido|Desconocido|Apagado",
+      "mtype" : "STD_SOLID",
+      "nparams" : "6",
+      "myrange" : "ipmi_sensors-check,[-n;IP;;2]:[-u;Usuario;$sec.ipmi.user;0]:[-p;Clave;$sec.ipmi.pwd;1]",
+      "disabled" : [
+        "-s",
+        "-r"
+      ],
+      "monitors" : [
+        {
+          "monitor" : "monitor=s_xagt_004035-64b4e1fc",
+          "cause" : "EQUIPO APAGADO",
+          "expr" : "v2=1",
+          "hide" : "1",
+          "tip" : "Monitor para la métrica \"ESTADO DEL DISPOSITIVO\" que genera una alerta de severidad ROJA cuando el equipo indique por IPMI que está apagado"
+        }
+      ],
+      "tip" : "Métrica que representa si la máquina está encendida a través de IPMI"
+    }
+  ]
+}

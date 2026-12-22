@@ -1,0 +1,42 @@
+{
+  "version" : 1,
+  "plugin" : "event-window",
+  "module" : "linux_metric_event_window",
+  "script" : {
+    "name" : "linux_metric_event_window.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "Host",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-app",
+        "descr" : "APP ID"
+      },
+      {
+        "prefix" : "-wt",
+        "descr" : "Window Time"
+      },
+      {
+        "prefix" : "-ws",
+        "descr" : "Window Size",
+        "value" : "60"
+      },
+      {
+        "prefix" : "-pattern",
+        "descr" : "Pattern"
+      },
+      {
+        "prefix" : "-lapse",
+        "descr" : "Query Lapse"
+      }
+    ],
+    "tip" : "Provides the values for monitoring if a specific event happens in a temporal window specified by parameters.\n\nIt provides the following metric data: \n<001> Monitoring Window = 0\n <002> Error Window = 0\n <003> Number of Items = U\n <004> Received Status Time Lapse (min) = 0\n <005> Wait Status Time Lapse (min) = 0\n\nThe parameters are:\n\n -host       : Host for metric association.\n -app        : APP Id.\n -wt         : Window Time for positioning the center of the window. (several values specified by comma)\n               Valid formats are: \"8\" \"8,15\" \"8:30,15:30\"\n -ws         : Window size (in minutes). Default is 60.\n -lapse      : APP ID table querying lapse from current time. (minutes)\n -pattern    : APP ID table querying pattern. E\n -v/-verbose : Verbose output (debug)\n -h/-help    : Help\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

@@ -1,0 +1,48 @@
+{
+  "version" : 1,
+  "plugin" : "wmi-RDSCfg",
+  "module" : "linux_metric_wmi_RDSCfg",
+  "script" : {
+    "name" : "linux_metric_wmi_RDSCfg.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User",
+        "default" : "$sec.wmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret",
+        "default" : "$sec.wmi.pwd"
+      }
+    ],
+    "tip" : "Este script permite obtener metricas relativas a RDS en un equipo con SO Windows a partir de diferentes clases WMI (Win32_TerminalService). Sus parámetros de ejecución son:\nroot@cnm-devel:/opt/cnm/xagent/base# ./linux_metric_wmi_RDSCfg.pl -h\nlinux_metric_wmi_RDSCfg.pl 1.0\n\nlinux_metric_wmi_RDSCfg.pl -n IP -u user -p pwd [-d domain]\nlinux_metric_wmi_RDSCfg.pl -n IP -u domain/user -p pwd\nlinux_metric_wmi_RDSCfg.pl -h  : Ayuda\n\n-n    IP remota\n-u    user\n-p    pwd\n-d    Dominio\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "defaults" : {
+    "apptype" : "SO.WINDOWS",
+    "tag" : "TotalSessions|DisconnectedSessions",
+    "esp" : "o1|o2",
+    "items" : "TotalSessions|DisconnectedSessions",
+    "vlabel" : "Num",
+    "range" : "wmi-check"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_004515",
+      "description" : "WMI - SESIONES REMOTAS",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza el númertotal ds esiones remotas y las desconectadas partir de los atributos <strong>TotalSessions, DisconnectedSessions</strong> de la clase WMI <strong>Win32_TerminalSevice</strong>.\nEs válida para sistemas Windows."
+    }
+  ]
+}

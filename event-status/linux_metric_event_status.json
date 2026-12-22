@@ -1,0 +1,25 @@
+{
+  "version" : 1,
+  "plugin" : "event-status",
+  "module" : "linux_metric_event_status",
+  "script" : {
+    "name" : "linux_metric_event_status.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "Host",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-app",
+        "descr" : "APP ID"
+      }
+    ],
+    "tip" : "Maps the last data line received from the specified app that matches a pattern_group with the patterns specified in the mapper section. Each of these patterns provides a numeric value for the metric and all of these rules are defined in the __DATA__ section of the script. In order to use another mapping, the best option is duplicate the script and modify the __DATA__ section accordingly.\n\nIt provides the following metric data:\n\n <001> ItemA (1) | ItemB (0) = 0\n <002> Last ts (seg) = 1559236336\n <003> Last ts lapse (min) = 10\n\nThe parameters are:\n\n linux_metric_event_status.pl -host 1.1.1.1 -app 33333300000x [-v]\n linux_metric_event_status.pl -h  : Help\n\n -host       : Host al que se asocia la metrica\n -app        : ID de la app.\n -v/-verbose : Verbose output (debug)\n -h/-help    : Help\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

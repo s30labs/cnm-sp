@@ -1,0 +1,34 @@
+{
+  "version" : 1,
+  "plugin" : "cnm-metric-device-status",
+  "module" : "cnm_metric_device_status",
+  "script" : {
+    "name" : "cnm_metric_device_status.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-id",
+        "descr" : "IP",
+        "type" : "ip"
+      }
+    ],
+    "tip" : "Este script permite obtener el estado de un dispositivo en CNM. Los estado posibles son: Activo(0), Baja(1) o Mantenimiento(2).\n\ncnm_metric_device_status.pl [-v] [-id id_dev|name|ip]\ncnm_metric_device_status.pl -h  : Ayuda\n\nDonde -id puede ser id_dev, ip o host_name (name+domain)\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "defaults" : {
+    "apptype" : "CNM",
+    "esp" : "MAP(0)(1,0,0,0)|MAP(2)(0,1,0,0)|MAP(1)(0,0,1,0)|MAP(3)(0,0,0,1)",
+    "items" : "Active(0)|Maintenance(2)|Inactive(1)|Unknown(3)",
+    "vlabel" : "Status",
+    "mtype" : "STD_SOLID"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_002000",
+      "description" : "MONITORIZACION DEL DISPOSITIVO",
+      "tip" : "Métrica que monitorizaestado del puerto 80/TCP. Puede tener tres valores: Ok(1), Unknown(2) y Nok(3)."
+    }
+  ]
+}

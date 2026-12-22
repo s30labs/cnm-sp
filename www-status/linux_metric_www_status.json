@@ -1,0 +1,33 @@
+{
+  "version" : 1,
+  "plugin" : "www-status",
+  "module" : "linux_metric_www_status",
+  "script" : {
+    "name" : "linux_metric_www_status.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-ip",
+        "descr" : "IP Address",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "URL"
+      },
+      {
+        "prefix" : "-ok",
+        "descr" : "OK Status code"
+      },
+      {
+        "prefix" : "-error",
+        "descr" : "Error Status code"
+      }
+    ],
+    "tip" : "Este script permite obtener el estado de una URL en base a criterios de mantenimiento y de OK o Error especificados\n\n<000.http://www.s30labs.com> RC = 0\n<001.http://www.s30labs.com> T (sgs) = 0.064599\n<002.http://www.s30labs.com> Size = 194\n<003.http://www.s30labs.com> Status = 1\n<004.http://www.s30labs.com> Return Code Type = 2\n<005.http://www.s30labs.com> Num. Links = 0\n<006.http://www.s30labs.com> Return Code = 200\n\nSus parámetros de ejecución son:\n\n linux_metric_www_status.pl -ip 86.109.126.250 -u http://www.s30labs.com -ok 200\n linux_metric_www_status.pl -ip 86.109.126.250 -u http://www.s30labs.com -error 500\n linux_metric_www_status.pl -h\n\n-ip\n      Direccion IP\n -u\n      URL sobre la que se hace la peticion\n -ok \n      Codigo HTTP para estado OK\n -error\n      Codigo HTTP para estado de Error\n -l\n      Lista las metricas que obtiene (es necesario especificar el parametro u)\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

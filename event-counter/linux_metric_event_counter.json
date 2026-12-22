@@ -1,0 +1,50 @@
+{
+  "version" : 1,
+  "plugin" : "event-counter",
+  "module" : "linux_metric_event_counter",
+  "script" : {
+    "name" : "linux_metric_event_counter.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "Host",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-app",
+        "descr" : "APP ID"
+      },
+      {
+        "prefix" : "-syslog",
+        "descr" : "Remote Host"
+      },
+      {
+        "prefix" : "-trap",
+        "descr" : "Remote Host"
+      },
+      {
+        "prefix" : "-lapse",
+        "descr" : "Lapse (min.)"
+      },
+      {
+        "prefix" : "-pattern",
+        "descr" : "Pattern"
+      },
+      {
+        "prefix" : "-json",
+        "descr" : "Enable JSON Decode"
+      },
+      {
+        "prefix" : "-current_date",
+        "descr" : "Current Date Format",
+        "value" : "aaaa-mm-dd"
+      }
+    ],
+    "tip" : "Provides the number of events received.\nThe script returns the number of events received from a specific APP or a specific host by syslog or traps during the interval specified in lapse with the pattern specified in pattern.\n\nIt provides one metric:\n\n <001> Event Counter = 6\n\nThe parameters are:\n\n linux_metric_event_counter.pl -app 333333000006 -lapse 120 -pattern \"MDW_Alert_Type\":\"MAT\" [-v]\n linux_metric_event_counter.pl -app 333333000006 -lapse 120 -pattern \"MDW_Alert_Type|eq|MAT\" -json [-v]\n linux_metric_event_counter.pl -app 333333000006 -lapse 120 -pattern \"Date\":\"__CURRENT_DATE__ -current_date \"aaaa-mm-dd\"\n linux_metric_event_counter.pl -app 333333000006 -lapse 120 -pattern \"TRANSCOLA|gt|10&AND&MDW_Alert_Type|eq|MAT\" -json [-v]\n linux_metric_event_counter.pl -syslog ip -lapse 120 -pattern \"FTP.Login.Failed\" [-v]\n linux_metric_event_counter.pl -trap ip|id_dev|name.domain -lapse 120 -pattern \"FTP.Login.Failed\" [-v]\n linux_metric_event_counter.pl -h  : Help\n\n -host       : Host al que se asocia la metrica\n -app        : ID de la app.\n -syslog     : IP del equipo que envia por syslog.\n -trap       : IP|id_dev|name.domain del equipo que envia el trap.\n -lapse      : Intervalo seleccionado referenciado desde el instante actual (now-lapse). Se especifica en minutos. Por defecto 60.\n -pattern    : Patron de busqueda. Por defecto se cuentan todos los eventos.\n -json       : Decodifica la linea en JSON. Permite condiciones mas complejas.\n               En este caso pattern puede ser una lista de condiciones separadas por &AND& o &OR&\n               Cada condicion es del tipo: TRANSCOLA|gt|10 o ERRORMSG|eq|\"\" -> key|operador|value\n               Los operadores soportados son: gt, gte, lt, lte, eq, ne\n-current_date: Formato de la variable __CURRENT_DATE__ en pattern. [\"aaaa-mm-dd\"]\n -v/-verbose : Verbose output (debug)\n -h/-help    : Help\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

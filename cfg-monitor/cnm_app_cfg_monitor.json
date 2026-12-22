@@ -1,0 +1,31 @@
+{
+  "version" : 1,
+  "plugin" : "cfg-monitor",
+  "module" : "cnm_app_cfg_monitor",
+  "script" : {
+    "name" : "cnm_app_cfg_monitor.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-ip",
+        "descr" : "Direccion IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-set",
+        "descr" : "Activa monitores"
+      },
+      {
+        "prefix" : "-clr",
+        "descr" : "Desactiva monitores"
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Permite activar o desactivar los monitores especificados en la seccion __DATA__ del script. El contenido de esta seccion se debe adaptar a las necesidades concretas que apliquen en cada caso. Sus parametros de ejecucuon son:\n\n cnm_app_cfg_monitor.pl [-ip x.x.x.x] -set\n cnm_app_cfg_monitor.pl [-ip x.x.x.x] -clr\n\n -ip         : Opcional. Permite acsociar el script a un dispositivo.\n -set        : Activa monitores\n -clr        : Desactiva monitores\n -v/-verbose : Verbose output (debug)\n -h/-help    : Help",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

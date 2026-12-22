@@ -1,0 +1,38 @@
+{
+  "version" : 1,
+  "plugin" : "www-base",
+  "module" : "linux_metric_www_base",
+  "script" : {
+    "name" : "linux_metric_www_base.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-ip",
+        "descr" : "IP Address",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "URL"
+      },
+      {
+        "prefix" : "-pattern",
+        "descr" : "Pattern"
+      },
+      {
+        "prefix" : "-timeout",
+        "descr" : "Timeout",
+        "value" : "10"
+      },
+      {
+        "prefix" : "-cfg",
+        "descr" : "Config File"
+      }
+    ],
+    "tip" : "Este script permite obtener las siguientes métricas al acceder a una determinada URL:\n\n<001.http://www.s30labs.com>    T (sgs)  <002.http://www.s30labs.com>    Size  <003.http://www.s30labs.com>    Num. ocurrencias de \"xxxx\" <004.http://www.s30labs.com>    Return Code Type  <005.http://www.s30labs.com>    Num. Links\n\nSus parámetros de ejecución son:\n\n linux_metric_www_base.pl -id 1\n linux_metric_www_base.pl -ip 86.109.126.250\n linux_metric_www_base.pl -n www -d s30labs.com [-cfg credentials.json]\n linux_metric_www_base.pl -name www -domain s30labs.com [-cfg credentials.json]\n linux_metric_www_base.pl -u http://www.s30labs.com -pattern cnm [-timeout 15] [-cfg credentials.json]\n linux_metric_www_base.pl -u http://www.s30labs.com -l\n linux_metric_www_base.pl -h\n\n -id\n      ID del dispositivo sobre el que se ejecuta el script. Los dispositivos deben tenere definido un campo URL de tipo listaa con las URLs a monitorizar.\n -n, -name\n      Nombre del dispositivo sobre el que se ejecuta el script. Los dispositivos deben tenere definido un campo URL de tipo listaa con las URLs a monitorizar.\n -d, -domain\n      Nombre del dispositivo sobre el que se ejecuta el script. Los dispositivos deben tenere definido un campo URL de tipo listaa con las URLs a monitorizar.\n -u, -url\n      URL sobre la que se hace la peticion\n -pattern\n      Patron de busqueda.  Contiene una cadena de texto que se busca dentro del contenido de la pagina.\n -timeout\n      Timeout.  Por defecto 10 seg\n -cfg\n      Fichero de credenciales.  Fichero JSON con las credenciales necesarias para la conexión. Debe estar el areaa de ficheros de configuración de CNM.\n -v, -verbose\n      Muestra informacion extra(debug)\n -h, -help\n      Ayuda\n -l\n      Lista las metricas que obtiene (es necesario especificar u,url,n o id)\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

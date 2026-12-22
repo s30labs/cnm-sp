@@ -1,0 +1,128 @@
+{
+  "version" : 1,
+  "plugin" : "ssh-linuxOS",
+  "module" : "linux_metric_ssh_linuxOS",
+  "script" : {
+    "name" : "linux_metric_ssh_linuxOS.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-port",
+        "descr" : "Puerto"
+      },
+      {
+        "prefix" : "-user",
+        "descr" : "Usuario"
+      },
+      {
+        "prefix" : "-pwd",
+        "descr" : "Clave"
+      },
+      {
+        "prefix" : "-passphrase",
+        "descr" : "Passphrase"
+      },
+      {
+        "prefix" : "-key_file",
+        "descr" : "Fichero de clave privada"
+      }
+    ],
+    "tip" : "Este script permite obtener las siguientes métricas de un equipo Linux:\n\n<001> Zombie Process <002> Process Uptime (min) <003> System uptime <004> Files opened by process <005> Total Inodes <006> Used Inodes <007> Free Inodes <008> Used Inodes (%) <009> Load 1m <010> Load 5m <011> Load 15m <012> CPU User <013> CPU Nice <014> CPU System <015> CPU IOwait <016> CPU Irq <017> CPU SoftIrq <018> CPU Interrupts <019> CPU Context Switches <020> Processes <021> Processes Run <022> Processes Blocked <023> Rx bytes <024> Rx packets <025> Rx errs <026> Rx drop <027> Rx fifo <028> Rx frame <029> Rx compressed <030> Rx multicast <031> Tx bytes <032> Tx packets <033> Tx errs <034> Tx drop <035> Tx fifo <036> Tx frame <037> Tx compressed <038> Tx multicast <039> Rx bits <040> Tx bits <041> operstate <042> mtu <043> Total 1K-blocks <044> Used <045> Available <046> Used (%)\n \nSus parámetros de ejecución son:\n\n linux_metric_ssh_linuxOS.pl -n 1.1.1.1 [-port 2322]\n linux_metric_ssh_linuxOS.pl -n 1.1.1.1 -user=aaa -pwd=bbb\n linux_metric_ssh_linuxOS.pl -n 1.1.1.1 -user=aaa -key_file=/etc/ssh/id_rsa\n linux_metric_ssh_linuxOS.pl -n 1.1.1.1 -user=aaa -key_file=1\n linux_metric_ssh_linuxOS.pl -h  : Ayuda\n\n -n          : IP remota\n -port       : Puerto\n -user       : Usuario\n -pwd        : Clave\n -passphrase : Passphrase SSH\n -key_file   : Fichero con la clave publica (Si vale 1 indica que ua el ficheo estandar de CNM)\n -v/-verbose : Muestra informacion extra(debug)\n -h/-help    : Ayuda\n -l          : Lista las metricas que obtiene\n"
+  },
+  "defaults" : {
+    "apptype" : "SO.LINUX",
+    "range" : "ssh-check"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_004400",
+      "description" : "PROCESOS ZOMBIE",
+      "items" : "Num. Processes",
+      "vlabel" : "Num",
+      "omit" : [
+        "-port",
+        "-user",
+        "-pwd",
+        "-passphrase",
+        "-key_file"
+      ],
+      "tip" : "Métrica que monitoriza el numero de procesos zombies en ejecucion."
+    },
+    {
+      "subtype" : "xagt_004401",
+      "description" : "UPTIME DEL SISTEMA",
+      "tag" : "003",
+      "items" : "T (sgs)",
+      "vlabel" : "T(sgs)",
+      "include" : "1",
+      "omit" : [
+        "-port",
+        "-user",
+        "-pwd",
+        "-passphrase",
+        "-key_file"
+      ],
+      "tip" : "Métrica que monitoriza el tiempo que lleva arrancado el equipo desde el ultimo arranque."
+    },
+    {
+      "subtype" : "xagt_004402",
+      "description" : "INODOS USADOS EN DISCO",
+      "tag" : "008",
+      "items" : "Inodos usados (%)",
+      "vlabel" : "Num(%)",
+      "cfg" : "2",
+      "include" : "1",
+      "omit" : [
+        "-port",
+        "-user",
+        "-pwd",
+        "-passphrase",
+        "-key_file"
+      ],
+      "tip" : "Métrica que monitoriza el numero de inodos utilizados en un determinado punto de montaje."
+    },
+    {
+      "subtype" : "xagt_004403",
+      "description" : "USO DE DISCO",
+      "tag" : "008",
+      "items" : "Espacio usado (%)",
+      "vlabel" : "Num(%)",
+      "cfg" : "2",
+      "include" : "1",
+      "omit" : [
+        "-port",
+        "-user",
+        "-pwd",
+        "-passphrase",
+        "-key_file"
+      ],
+      "tip" : "Métrica que monitoriza el porcentaje de espacio usado en un disco."
+    },
+    {
+      "subtype" : "xagt_004404",
+      "description" : "TRAFICO EN INTERFAZ",
+      "tag" : "039|040",
+      "esp" : "o1|o2",
+      "items" : "Rx bits | Tx bits",
+      "vlabel" : "bps",
+      "mode" : "COUNTER",
+      "cfg" : "2",
+      "include" : "1",
+      "omit" : [
+        "-port",
+        "-user",
+        "-pwd",
+        "-passphrase",
+        "-key_file"
+      ],
+      "tip" : "Métrica que monitoriza el trafico en un interfaz"
+    }
+  ]
+}

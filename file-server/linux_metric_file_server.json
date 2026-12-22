@@ -1,0 +1,70 @@
+{
+  "version" : 1,
+  "plugin" : "file-server",
+  "module" : "linux_metric_file_server",
+  "script" : {
+    "name" : "linux_metric_file_server.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "Server Host",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-port",
+        "descr" : "Server port",
+        "value" : "22"
+      },
+      {
+        "prefix" : "-user",
+        "descr" : "Server User",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-pwd",
+        "descr" : "Server Password",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-proto",
+        "descr" : "Server Protocol"
+      },
+      {
+        "prefix" : "-action",
+        "descr" : "Script Action",
+        "value" : "test"
+      },
+      {
+        "prefix" : "-files",
+        "descr" : "Num Files"
+      },
+      {
+        "prefix" : "-size",
+        "descr" : "Files Total Size"
+      },
+      {
+        "prefix" : "-lapse",
+        "descr" : "Time offset"
+      },
+      {
+        "prefix" : "-remotedir",
+        "descr" : "Remote directory"
+      },
+      {
+        "prefix" : "-pattern",
+        "descr" : "Count Group Pattern"
+      },
+      {
+        "prefix" : "-timeout",
+        "descr" : "Timeout",
+        "value" : "20"
+      }
+    ],
+    "tip" : "Checks File Server Operation \nThe script copies the number of files (text files) specified (default is 10) to the server and then copies back from the server checking the integrity of the received files.\n\nIt provides several metrics depending on the action value:\n\naction=test\n<001> File Transfer Latency (sg) = 7.350022\n<001RC> STATUS - File Transfer Latency (sg) = 0\n<002> File Transfer Success (%) = 100\n<002RC> STATUS - File Transfer Success (%) = 0\n\naction=count\n<003> Total Files = 8587\n<003.CM_> Total Files (CM_) = 1454\n<003.MP_> Total Files (MP_) = 2565\n<003.SS_> Total Files (SS_) = 1988\n<003.ST_> Total Files (ST_) = 2580\n<003RC> STATUS - Total Files = 0\n<004> Latest File Modification Time = 1532026296\n<004RC> STATUS - Latest File Modification Time = 0\n<005> Oldest File Modification Time = 1529624299\n<005RC> STATUS - Oldest File Modification Time = 0\n<006> Total Files before lapse = 8559\n<006.CM_> Total Files before lapse (CM_) = 1449\n<006.MP_> Total Files before lapse (MP_) = 2557\n<006.SS_> Total Files before lapse (SS_) = 1981\n<006.ST_> Total Files before lapse (ST_) = 2572\n<006RC> STATUS - Total Files before lapse = 0\n<007> Total Files after lapse = 28\n<007.CM_> Total Files after lapse (CM_) = 5\n<007.MP_> Total Files after lapse (MP_) = 8\n<007.SS_> Total Files after lapse (SS_) = 7\n<007.ST_> Total Files after lapse (ST_) = 8\n<007RC> STATUS - Total Files after lapse = 0\n\nFile Transfer Latency show the time consumed in the test overall operation.\nFile Transfer Success show the percent of success in the test file transfers.\nTotal Files counts the number of files in directory\nLatest File Modification Time shows the most recent file time in directory\nOldest File Modification Time shows the oldest file time in directory\nTotal Files before lapse counts the number of files in directory before the specified lapse\nTotal Files after lapse counts the number of files in directory after the specified lapse\nThe parameters are:\n\n linux_metric_file_server.pl -host 1.1.1.1 -user user1 -pwd xxx [-port 22|...] [-proto sftp|...] [-action test] [-files 10|...] [-size 100000|...] [-v]\n linux_metric_file_server.pl -host 1.1.1.1 -user user1 -pwd xxx [-port 22|...] [-proto sftp|...] -action count [-remotedir /dir1/xx] [-v]\n linux_metric_file_server.pl -host 1.1.1.1 -user user1 -pwd xxx [-port 22|...] [-proto sftp|...] -action count [-remotedir /dir1/xx] [-lapse 3600] [-v]\n linux_metric_file_server.pl -host 1.1.1.1 -user user1 -pwd xxx [-port 22|...] [-proto sftp|...] -action count [-remotedir /dir1/xx] [-lapse 3600]  [-pattern a,b,c] [-v]\n linux_metric_file_server.pl -h  : Help\n\n -host       : File Server Host\n -port       : Port (default 22)\n -user       : Server User\n -pwd        : Server User Password\n -proto      : Protocol (default sftp)\n -action     : test|count\n -files      : Number of files used (tx/rx). Default is 10. (mode=test)\n -size       : Aggregated size. Default is 300KB. (mode=test)\n -remotedir  : Remote directory  (mode=count|test)\n -lapse      : Defines a time reference (tRef) = Tnow-lapse in mode=count.\n -pattern    : Text pattern (or patterns) for file classification in mode count\n -timeout    : Max. Timeout [Default 20 sg]\n -v/-verbose : Verbose output (debug)\n -h/-help    : Help\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

@@ -1,0 +1,44 @@
+{
+  "version" : 2,
+  "plugin" : "wmi-disk",
+  "module" : "linux_app_wmi_disk",
+  "script" : {
+    "name" : "linux_app_wmi_disk.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User",
+        "default" : "$sec.wmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret",
+        "default" : "$sec.wmi.pwd"
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Este escript muestra los datos relevantes de los discos de un equipo Windows a partir de la clase WMI Win32_LogicalDisk. Los datos de ejecución son:<br>\ncnm@cnm:/opt/cnm/xagent/base# ./linux_app_wmi_disk.pl -h<br>\nlinux_app_wmi_disk.pl 1.0<br>\n<br>\nlinux_app_wmi_disk.pl -n IP -u user -p pwd [-d domain]<br>\nlinux_app_wmi_disk.pl -n IP -u domain/user -p pwd<br>\nlinux_app_wmi_disk.pl -h  : Ayuda<br>\n<br>\n-n    IP remota<br>\n-u    user<br>\n-p    pwd<br>\n-d    Dominio<br>\n-h    Ayuda<br>\n"
+  },
+  "apps" : [
+    {
+      "aname" : "app_get_wmi_disk",
+      "name" : "USO DE DISCO",
+      "subtype" : "Win",
+      "apptype" : "SO.WINDOWS",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "platform" : "win",
+      "range" : "wmi-check",
+      "tip" : "Obtiene los discos definidos en la maquina Windows"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version" : 1,
+  "plugin" : "wmi-disk",
+  "module" : "linux_metric_wmi_disk",
+  "script" : {
+    "name" : "linux_metric_wmi_disk.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User",
+        "default" : "$sec.wmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret",
+        "default" : "$sec.wmi.pwd"
+      },
+      {
+        "prefix" : "-i",
+        "descr" : "Indice",
+        "value" : "Name",
+        "default" : "Name"
+      }
+    ],
+    "tip" : "Este script permite obtener datos sobre los discos lógicos del equipo como el tamaño, espacio libre, estado etc. Un ejemplo de ejecución es:\nlinux_metric_wmi_disk.pl -n 1.1.1.1 -u user -p xxx\n<200.C:> FreeSpace = 61972226048\n<201.C:> Size = 85792387072\n<202.C:> DiskUsage = 23820161024\n<203.C:> DiskUsage(%) = 27.76\n<204.C:> Availability = 0\n<205.C:> Status = (null)\n<206.C:> DriveType = Local Disk\n<207.C:> VolumeDirty = False\n"
+  },
+  "defaults" : {
+    "apptype" : "SO.WINDOWS",
+    "esp" : "o1|o2|o3|o4",
+    "items" : "Espacio Total|Espacio Usado|Espacio Libre|Usado(%)",
+    "vlabel" : "Num",
+    "range" : "wmi-check",
+    "range_params" : [
+      "-n",
+      "-u",
+      "-p"
+    ]
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_004513",
+      "description" : "WMI - DISCO C:",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]:[-i;Indice;Name;1]",
+      "tag" : "201.C:|202.C:|200.C:|203.C:",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza el uso del disco C: de un equipo Windows a partir de los atributos <strong>Size y FreeSpace</strong> de la clase WMI <strong>Win32_LogicalDisk</strong>.\nEs válida para sistemas Windows. (http://msdn.microsoft.com/en-us/library/aa394173(v=vs.85).aspx)"
+    },
+    {
+      "subtype" : "xagt_004512",
+      "description" : "WMI - DISCO",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]:[-i;Indice;Name;1]",
+      "tag" : "201|202|200|203",
+      "cfg" : "2",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza el uso de los discos de un equipo Windows a partir de los atributos <strong>Size y FreeSpace</strong> de la clase WMI <strong>Win32_LogicalDisk</strong>.\nEs válida para sistemas Windows. (http://msdn.microsoft.com/en-us/library/aa394173(v=vs.85).aspx)"
+    }
+  ]
+}

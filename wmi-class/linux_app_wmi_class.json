@@ -1,0 +1,46 @@
+{
+  "version" : 1,
+  "plugin" : "wmi-class",
+  "module" : "linux_app_wmi_class",
+  "script" : {
+    "name" : "linux_app_wmi_class.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-c",
+        "descr" : "Clase"
+      },
+      {
+        "prefix" : "-i",
+        "descr" : "Indice",
+        "value" : "Name"
+      },
+      {
+        "prefix" : "-a",
+        "descr" : "Namespace",
+        "value" : "\"root\\CIMV2\""
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Este script permite obtener los valores de las propiedades soportadas por la clase WMI especificada. Un ejemplo de ejecución es:<br>\ncnm@cnm:/opt/cnm/xagent/base# ./linux_app_wmi_class.pl -h<br>\nlinux_app_wmi_class.pl 1.0<br>\n<br>\nlinux_app_wmi_class.pl -n IP -u user -p pwd [-d domain] -c class [-i index] [-a \"root\\CIMV2\"]<br>\nlinux_app_wmi_class.pl -n IP -u domain/user -p pwd -c class [-i index]<br>\nlinux_app_wmi_class.pl -h  : Ayuda<br>\n<br>\n-n    IP remota<br>\n-u    user<br>\n-p    pwd<br>\n-d    Dominio<br>\n-v    Verbose<br>\n-c    Clase wmi (Win32_Service ...)<br>\n-i    Indice (iid) para la Clase wmi (Si aplica)<br>\n-a    Namespace (si es distinto de root\\CIMV2)<br>\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

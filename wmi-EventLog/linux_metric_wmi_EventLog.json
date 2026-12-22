@@ -1,0 +1,66 @@
+{
+  "version" : 1,
+  "plugin" : "wmi-EventLog",
+  "module" : "linux_metric_wmi_EventLog",
+  "script" : {
+    "name" : "linux_metric_wmi_EventLog.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User",
+        "default" : "$sec.wmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret",
+        "default" : "$sec.wmi.pwd"
+      }
+    ],
+    "tip" : "Este script permite obtener valores de la clase WMI Win32_NTEventLogFile. Sus parámetros de ejecución son:\ncnm@cnm:/opt/cnm/xagent/base# ./linux_metric_wmi_EventLog.pl -h\nlinux_metric_wmi_EventLog.pl 1.0\n\nlinux_metric_wmi_EventLog.pl -n IP -u user -p pwd -d domain\nlinux_metric_wmi_EventLog.pl -n IP -u domain/user -p pwd\nlinux_metric_wmi_EventLog.pl -h  : Ayuda\n\n-n    IP remota\n-u    user\n-p    pwd\n-d    Dominio\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "defaults" : {
+    "apptype" : "SO.WINDOWS",
+    "range" : "wmi-check"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_647cba",
+      "description" : "WMI - NUMERO DE EVENTOS ALMACENADOS",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "NumberOfRecords",
+      "items" : "NumberOfRecords",
+      "vlabel" : "Num",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "monitors" : [
+        {
+          "monitor" : "s_xagt_647cba-0062f99a",
+          "cause" : "EXCESO DE EVENTOS",
+          "expr" : "v1>1000",
+          "severity" : "2",
+          "tip" : "Monitor para la métrica \"WMI - NUMERO DE EVENTOS ALMACENADOS\" que genera una alerta de severidad NARANJA cuando se cumple la expresión: v1>1000 siendo v1 el número de eventos"
+        }
+      ],
+      "tip" : "Métrica que monitoriza el numero de registros almacenados en el Visor de Eventos a partir del atributo <strong>NumberOfRecords</strong> de la clase WMI <strong>Win32_NTEventLogFile</strong>.\nEs válida para sistemas Windows"
+    },
+    {
+      "subtype" : "xagt_ac18b2",
+      "description" : "WMI - TAMAÑO DEL VISOR DE EVENTOS",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "FileSize",
+      "items" : "FileSize",
+      "vlabel" : "Size",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza el tamaño del fichero del Visor de Eventos a partir del atributo <strong>FileSize</strong> de la clase WMI <strong>Win32_NTEventLogFile</strong>.\nEs válida para sistemas Windows"
+    }
+  ]
+}

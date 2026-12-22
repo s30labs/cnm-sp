@@ -1,0 +1,41 @@
+{
+  "version" : 1,
+  "plugin" : "ssh-linuxSysstats",
+  "module" : "linux_metric_ssh_linuxSysstats",
+  "script" : {
+    "name" : "linux_metric_ssh_linuxSysstats.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-port",
+        "descr" : "Puerto"
+      },
+      {
+        "prefix" : "-user",
+        "descr" : "Usuario"
+      },
+      {
+        "prefix" : "-pwd",
+        "descr" : "Clave"
+      },
+      {
+        "prefix" : "-passphrase",
+        "descr" : "Passphrase"
+      },
+      {
+        "prefix" : "-key_file",
+        "descr" : "Fichero de clave privada"
+      }
+    ],
+    "tip" : "Este script permite obtener los datos proporcionados por los contadores de rendimiento syssyats para un SO unix/Linux.\n\nSus parámetros de ejecución son:\n\n linux_metric_ssh_linuxSysstats.pl -n 1.1.1.1 [-port 2322]\n linux_metric_ssh_linuxSysstats.pl -n 1.1.1.1 -user=aaa -pwd=bbb\n linux_metric_ssh_linuxSysstats.pl -n 1.1.1.1 -user=aaa -key_file=/etc/ssh/id_rsa\n linux_metric_ssh_linuxSysstats.pl -n 1.1.1.1 -user=aaa -key_file=1\n linux_metric_ssh_linuxSysstats.pl -h  : Ayuda\n\n -n          : IP remota\n -port       : Puerto\n -user       : Usuario\n -pwd        : Clave\n -passphrase : Passphrase SSH\n -key_file   : Fichero con la clave publica (Si vale 1 indica que ua el ficheo estandar de CNM)\n -v/-verbose : Muestra informacion extra(debug)\n -h/-help    : Ayuda\n -l          : Lista las metricas que obtiene\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

@@ -1,0 +1,83 @@
+{
+  "version" : 2,
+  "plugin" : "api-inventory",
+  "module" : "cnm_app_api_inventory",
+  "script" : {
+    "name" : "cnm_app_api_inventory.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "CNM Host",
+        "default" : "localhost"
+      },
+      {
+        "prefix" : "-what",
+        "descr" : "Tipo de Inventario"
+      },
+      {
+        "prefix" : "-extra",
+        "descr" : "Parametros extra"
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Este escript permite obtener datos del CNM mediante el API. Sus parámetros de ejecución son:<b\ncnm@cnm:/opt/cnm/xagent/base# ./cnm_app_api_inventory.pl -h\ncnm_app_api_inventory.pl 1.0\n\ncnm_app_api_inventory.pl [-d] [-cid default] [-host 1.1.1.1] -what [devices|views|metrics|metrics_in_views]\ncnm_app_api_inventory.pl -h  : Ayuda\n\nhost:  Direccion IP del CNM al que se interroga, por defecto es localhost.\nwhat:  Tipo de inventario: devices, views, metrics, metrics_in_views\nextra: Parametros extra (opcional)\n"
+  },
+  "apps" : [
+    {
+      "aname" : "app_cnm_csv_devices",
+      "name" : "INVENTARIO DE DISPOSITIVOS",
+      "subtype" : "CNM-Admin",
+      "apptype" : "CNM",
+      "values" : {
+        "-what" : "devices"
+      },
+      "disabled" : [
+        "-extra"
+      ],
+      "tip" : "Obtiene el inventario de los dispositivos dados de alta en el sistema."
+    },
+    {
+      "aname" : "app_cnm_csv_metrics",
+      "name" : "INVENTARIO DE METRICAS",
+      "subtype" : "CNM-Admin",
+      "apptype" : "CNM",
+      "values" : {
+        "-what" : "metrics"
+      },
+      "disabled" : [
+        "-extra"
+      ],
+      "tip" : "Obtiene el inventario de las metricas definidas en el sistema."
+    },
+    {
+      "aname" : "app_cnm_csv_views",
+      "name" : "INVENTARIO DE VISTAS",
+      "subtype" : "CNM-Admin",
+      "apptype" : "CNM",
+      "values" : {
+        "-what" : "views"
+      },
+      "disabled" : [
+        "-extra"
+      ],
+      "tip" : "Obtiene el inventario de las metricas definidas en el sistema."
+    },
+    {
+      "aname" : "app_cnm_csv_view_metrics",
+      "name" : "INVENTARIO DE METRICAS DEFINIDAS EN VISTAS",
+      "subtype" : "CNM-Admin",
+      "apptype" : "CNM",
+      "values" : {
+        "-what" : "metrics_in_views"
+      },
+      "disabled" : [
+        "-extra"
+      ],
+      "tip" : "Obtiene el inventario de las metricas definidas en las vistas del sistema."
+    }
+  ]
+}

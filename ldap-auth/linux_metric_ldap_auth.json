@@ -1,0 +1,44 @@
+{
+  "version" : 1,
+  "plugin" : "ldap-auth",
+  "module" : "linux_metric_ldap_auth",
+  "script" : {
+    "name" : "linux_metric_ldap_auth.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "LDAP Host",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-port",
+        "descr" : "LDAP port",
+        "value" : "1433"
+      },
+      {
+        "prefix" : "-user",
+        "descr" : "LDAP User",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-pwd",
+        "descr" : "LDAP password",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-version",
+        "descr" : "LDAP version"
+      },
+      {
+        "prefix" : "-secure",
+        "descr" : "Uses ldaps"
+      }
+    ],
+    "tip" : "Checks for LDAP Authentication\n\nThe parameters are:\n\n linux_metric_ldap_auth.pl -host 1.1.1.1 -user user1 -pwd mysecret\n linux_metric_ldap_auth.pl -host 1.1.1.1 [-port 1111] -user user1 -pwd mysecret -version 1\n linux_metric_ldap_auth.pl -host 1.1.1.1 [-port 1111] -secure -user user1 -pwd mysecret\n linux_metric_ldap_auth.pl -h  : Help\n\n -host       : Database Server Host\n -port       : Port (default 389)\n -user       : LDAP User\n -pwd        : LDAP User Password\n -version    : LDAP Version (default 3)\n -secure     : LDAP/LDAPS\n -v/-verbose : Verbose output (debug)\n -h/-help    : Help\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

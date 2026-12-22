@@ -1,0 +1,62 @@
+{
+  "version" : 1,
+  "plugin" : "apache-mod_status",
+  "module" : "linux_metric_apache_mod_status",
+  "script" : {
+    "name" : "linux_metric_apache_mod_status.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      }
+    ],
+    "tip" : "Este script permite obtener los datos de rendimiento de un servidor Apache proporcionados por el modulo mod_status.<br>Para que funcione correctamente, debe estar habilitado el modulo mod_status en el servidor de Apache (http://httpd.apache.org/docs/2.2/mod/mod_status.html).<br>Para configurar el módulo en Apache 2.x se deben seguir las siguientes instrucciones:<br>Confirmar que mod_info está corriendo:<br>a2enmod info<br>Incluir en el fichero de configuraión:<br><Location /server-status>\n    SetHandler server-status\n    Order deny,allow\n    Deny from all\n    Allow from .your_domain.com\n</Location><br>Si se habilita el modo extendido mediante la directiva:<br>ExtendedStatus On<br>se obtienen más datos."
+  },
+  "defaults" : {
+    "apptype" : "WWW.APACHE",
+    "vlabel" : "Num",
+    "include" : "1",
+    "range" : "apache_mod_status-check"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_667d22",
+      "description" : "APACHE - PETICIONES",
+      "tag" : "002",
+      "items" : "Num. Peticiones",
+      "nparams" : "3",
+      "monitors" : [
+        {
+          "monitor" : "s_xagt_667d22-7bb36e58",
+          "cause" : "EXCESIVAS PETICIONES EN SERVIDOR WEB",
+          "expr" : "v1>1000",
+          "severity" : "2",
+          "tip" : "Monitor para la métrica \"APACHE - PETICIONES\" que genera una alerta de severidad NARANJA cuando se cumple la expresión: v1>1000 siendo v1 el número de conexiones"
+        }
+      ],
+      "tip" : "Métrica que monitoriza el numero de peticiones (requests) que tiene el servidor Apache a partir de los datos reportados por el módulo <strong>mod_status</strong>."
+    },
+    {
+      "subtype" : "xagt_c0d09a",
+      "description" : "APACHE - WORKERS",
+      "tag" : "003|004|006|007|009",
+      "esp" : "o1|o2|o3|o4|o5",
+      "items" : "Idle|Waiting|Request|Reply|DNSLookup",
+      "nparams" : "3",
+      "tip" : "Métrica que monitoriza el numero de procesos (workers) del servidor Apache y su estado a partir de los datos reportados por el módulo <strong>mod_status</strong>."
+    },
+    {
+      "subtype" : "xagt_4ebd09",
+      "description" : "APACHE - ACCESOS TOTALES",
+      "tag" : "015",
+      "items" : "Accesos",
+      "mode" : "COUNTER",
+      "nparams" : "3",
+      "tip" : "Métrica que monitoriza el numero de accesos totales al servidor Apache a partir de los datos reportados por el módulo <strong>mod_status</strong>."
+    }
+  ]
+}

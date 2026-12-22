@@ -1,0 +1,39 @@
+{
+  "version" : 1,
+  "plugin" : "wmi-process",
+  "module" : "linux_metric_wmi_process",
+  "script" : {
+    "name" : "linux_metric_wmi_process.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-i",
+        "descr" : "Indice",
+        "value" : "Name"
+      },
+      {
+        "prefix" : "-f",
+        "descr" : "Filtro"
+      }
+    ],
+    "tip" : "Este script permite obtener el numero de procesos en ejecucion en un equipo Win32. Un ejemplo de ejecución es:\ncnm@cnm:/opt/cnm/xagent/base# ./linux_metric_wmi_process.pl -h\nlinux_metric_wmi_process.pl 1.0\n\nlinux_metric_wmi_process.pl -n IP -u user -p pwd [-d domain]\nlinux_metric_wmi_process.pl -n IP -u domain/user -p pwd\nlinux_metric_wmi_process.pl -h  : Ayuda\n\n-n    IP remota\n-u    user\n-p    pwd\n-d    Dominio\n-i    Nombre del proceso\n-h    Ayuda\n\nlinux_metric_wmi_process.pl -n 1.1.1.1 -u user -p xxx\nlinux_metric_wmi_process.pl -n 1.1.1.1 -u user -p xxx -d miDominio\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

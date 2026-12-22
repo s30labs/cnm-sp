@@ -1,0 +1,56 @@
+{
+  "version" : 1,
+  "plugin" : "dns-check",
+  "module" : "linux_metric_dns_check",
+  "script" : {
+    "name" : "linux_metric_dns_check.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-s",
+        "descr" : "Servidor/es DNS",
+        "default" : "8.8.8.8,8.8.4.4"
+      },
+      {
+        "prefix" : "-t",
+        "descr" : "Timeout",
+        "default" : "2"
+      }
+    ],
+    "tip" : "Este script permite obtener la latencia de los servidores DNS especificados a lahora de resolver el nombre asociado al dispositivo. Sus parámetros de ejecución son:\n\ncnm@cnm:/opt/cnm-sp/dns_check/xagent/base# ./linux_metrisc_dns_check.pl\nlinux_metric_dns_check.pl. 1.0\n\nlinux_metric_dns_check.pl -n Nombre/IP [-s DNS Servers] [-t timeout]\nlinux_metric_dns_check.pl -h  : Ayuda\n\n-n    IP/Host \n-s    Servidor DNS utilizado. Se pueden especificar varios separados por \",\"\n-t    Timeout\n"
+  },
+  "defaults" : {
+    "apptype" : "IPSERV.WWW",
+    "tag" : "001|002",
+    "esp" : "o1|o2",
+    "items" : "DNS1 Latency (seg)|DNS2 Latency (seg)",
+    "vlabel" : "T(segs)",
+    "include" : "1",
+    "range" : "dns-check"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_004018",
+      "description" : "TIEMPO DE RESPUESTA DEL DNS (Google)",
+      "params" : "[-n;IP;;2]:[-s;DNS Servers;8.8.8.8,8.8.4.4;0]:[-t;Timeout;2;0]",
+      "myrange" : "dns-check,[-n;IP;;2]:[-s;DNS Servers;8.8.8.8,8.8.4.4;0]:[-t;Timeout;2;0]",
+      "monitors" : [
+        {
+          "monitor" : "s_xagt_004018-d5cc402f",
+          "cause" : "RESPUESTA LENTA DEL SERVIDOR DNS (Google)",
+          "expr" : "v1>1",
+          "severity" : "3",
+          "tip" : "Monitor que genera una alerta si el tiempo de respuesta de alguno de los servidores DNS de Google superan 1 segundo."
+        }
+      ],
+      "tip" : "Métrica que monitoriza el tiempode respuesta del DNS ala hora de resolver el nombre del dispositivo. Se utilizan los servidores DNS publicos de Google (8.8.8.8 y 8.8.4.4)"
+    }
+  ]
+}

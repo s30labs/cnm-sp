@@ -1,0 +1,26 @@
+{
+  "version" : 1,
+  "plugin" : "cnm-backup-put",
+  "module" : "cnm_backup_put",
+  "script" : {
+    "name" : "cnm_backup_put.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-file",
+        "descr" : "Credentials file"
+      },
+      {
+        "prefix" : "-mode",
+        "descr" : "Transfer mode"
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Este escript permite copiar el backup de CNM a un host remoto via ftp/sftp.Sus parametros de ejecución son:<b\n\ncnm@cnm:/opt/cnm/xagent/base# ./cnm_backup_put.pl -help\ncnm_backup_put.pl v1.0\n(c)Fernando Marin <fmarin@s30labs.com> 27/01/2015\n\n cnm_backup_put.pl\n cnm_backup_put.pl [-file file_path] [-mode ftp|sftp]\n cnm_backup_put.pl -help\n\n -help : Help\n -file : Remote credentials file\n -mode : Transfer mode (ftp|sftp). By default is sftp.\n\n cat /cfg/ftpremote.conf\n host\n user\n pwd\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

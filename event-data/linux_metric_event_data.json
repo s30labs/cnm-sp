@@ -1,0 +1,49 @@
+{
+  "version" : 1,
+  "plugin" : "event-data",
+  "module" : "linux_metric_event_data",
+  "script" : {
+    "name" : "linux_metric_event_data.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "Host",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-app",
+        "descr" : "APP ID"
+      },
+      {
+        "prefix" : "-syslog",
+        "descr" : "Remote Host"
+      },
+      {
+        "prefix" : "-trap",
+        "descr" : "Remote Host"
+      },
+      {
+        "prefix" : "-lapse",
+        "descr" : "Lapse (min.)"
+      },
+      {
+        "prefix" : "-pattern",
+        "descr" : "Pattern"
+      },
+      {
+        "prefix" : "-field",
+        "descr" : "Data Field"
+      },
+      {
+        "prefix" : "-oper",
+        "descr" : "Data Operation"
+      }
+    ],
+    "tip" : "Provides a value stored in an event field.\nThe script returns the value contained in a JSON event field specified received from a specific APP or a specific host by syslog or traps during the interval specified in lapse with the pattern specified in pattern.\n\nIt provides one metric:\n\n <001> Field Value = 6\n\nThe parameters are:\n\n linux_metric_event_data.pl -app 333333000004 -lapse 120 -pattern \"CNM_Flag\":\"01\" -field total [-v]\n linux_metric_event_data.pl -h  : Help\n\n -host       : Host al que se asocia la metrica\n -app        : ID de la app.\n -syslog     : IP del equipo que envia por syslog.\n -trap       : IP|id_dev|name.domain del equipo que envia el trap.\n -lapse      : Intervalo seleccionado referenciado desde el instante actual (now-lapse). Se especifica en minutos. Por defecto 60.\n -pattern    : Patron de busqueda. Por defecto se cuentan todos los eventos.\n -field      : Campo JSON que contiene el dato solicitado\n -oper       : value (none) | sum ...\n -v/-verbose : Verbose output (debug)\n -h/-help    : Help\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

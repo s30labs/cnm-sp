@@ -1,0 +1,56 @@
+{
+  "version" : 1,
+  "plugin" : "db-mssqlCmd",
+  "module" : "linux_metric_db_mssqlCmd",
+  "script" : {
+    "name" : "linux_metric_db_mssqlCmd.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-port",
+        "descr" : "Puerto",
+        "value" : "1433"
+      },
+      {
+        "prefix" : "-user",
+        "descr" : "Usuario",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-pwd",
+        "descr" : "Clave",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-sqlcmd",
+        "descr" : "Comando SQL"
+      },
+      {
+        "prefix" : "-tag",
+        "descr" : "Tag"
+      },
+      {
+        "prefix" : "-label",
+        "descr" : "Metrica"
+      },
+      {
+        "prefix" : "-db",
+        "descr" : "Base de Datos"
+      },
+      {
+        "prefix" : "-cols",
+        "descr" : "Columns (FOR AUTO JSON not supported)"
+      }
+    ],
+    "tip" : "Allows SQL command execution on Microsoft SQL Server. Useful for creating custom metrics returning a numeric value.\n\nThe parameters are:\n\n linux_metric_db_mssqlCmd.pl -host 1.1.1.1 -db MYDATABASE -user user1 -pwd mysecret -sqlcmd \"SET NOCOUNT ON;SELECT COUNT(xx) AS \"001\" FROM ttt FOR JSON AUTO\" [-port 1433] [-tag 001] [-label \"Number of users\"]\n linux_metric_db_mssqlCmd.pl -h  : Help\n\n -host       : Database Server Host\n -port       : Port (default 1433)\n -user       : DB User\n -pwd        : DB User Password\n -sqlcmd     : SQL Sentence\n -tag        : Tag associated with the metric\n -label      : Label associated with the metric\n -cols       : Columns of the query. Separated by ;\n -v/-verbose : Verbose output (debug)\n -h/-help    : Help\n\n linux_metric_db_mssqlCmd.pl -n 1.1.1.1 [-port 2322]\n linux_metric_db_mssqlCmd.pl -n 1.1.1.1 -user=aaa -pwd=bbb\n linux_metric_db_mssqlCmd.pl -n 1.1.1.1 -user=aaa -key_file=/etc/ssh/id_rsa\n linux_metric_db_mssqlCmd.pl -n 1.1.1.1 -user=aaa -key_file=1\n linux_metric_db_mssqlCmd.pl -h  : Ayuda\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

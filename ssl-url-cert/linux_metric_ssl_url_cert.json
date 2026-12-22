@@ -1,0 +1,25 @@
+{
+  "version" : 1,
+  "plugin" : "ssl-url-cert",
+  "module" : "linux_metric_ssl_url_cert",
+  "script" : {
+    "name" : "linux_metric_ssl_url_cert.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "Host",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-url",
+        "descr" : "URL"
+      }
+    ],
+    "tip" : "Gets the expiration time of a web certificate in days.\n\nlinux_metric_ssl_url_cert.pl\nlinux_metric_ssl_url_cert.pl -host 1.1.1.1 -url https://www.cisco.com [-v]\nlinux_metric_ssl_url_cert.pl -help\n\n -help : Help\n -v    : Verbose mode\n -host : For metric association only\n -url  : URI\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}
