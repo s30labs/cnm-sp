@@ -1,0 +1,51 @@
+{
+  "version" : 1,
+  "plugin" : "ssl-certs",
+  "module" : "linux_metric_ssl_certs",
+  "script" : {
+    "name" : "linux_metric_ssl_certs.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Puerto",
+        "default" : "443"
+      },
+      {
+        "prefix" : "-t",
+        "descr" : "Protocolo",
+        "default" : "https"
+      }
+    ],
+    "tip" : "Este script permite obtener el tiempo restante para la caducidad de un certificado digital. Sus parámetros de ejecución son:\n\ncnm@cnm:/opt/cnm-sp/ssl-certs/xagent/base# ./linux_metric_ssl_certs.pl\nlinux_metric_ssl_certs.pl. 1.0\n\nlinux_metric_ssl_certs.pl -n IP -p port -t type [-v]\nlinux_metric_ssl_certs.pl -h  : Ayuda\n\n-n    IP/Host \n-p    Port\n-t    Protocol type (https|smtp|pop3|imap|ftp)\n-v    Verbose\n"
+  },
+  "defaults" : {
+    "apptype" : "IPSERV.SSL",
+    "range" : "ssl-check"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_004000",
+      "description" : "CADUCIDAD DE CERTIFICADO SSL HTTPS/443 (sgs)",
+      "items" : "T (segs)",
+      "vlabel" : "T(segs)",
+      "tip" : "Métrica que monitoriza el tiempo que falta en segundos para que caduque el certificado digital del equipo monitorizado."
+    },
+    {
+      "subtype" : "xagt_004001",
+      "description" : "CADUCIDAD DE CERTIFICADO SSL HTTPS/443 (d)",
+      "tag" : "002",
+      "items" : "T (days)",
+      "vlabel" : "T(days)",
+      "include" : "1",
+      "tip" : "Métrica que monitoriza el tiempo que falta en horas para que caduque el certificado digital del equipo monitorizado."
+    }
+  ]
+}

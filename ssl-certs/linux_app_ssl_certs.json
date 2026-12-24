@@ -1,0 +1,41 @@
+{
+  "version" : 2,
+  "plugin" : "ssl-certs",
+  "module" : "linux_app_ssl_certs",
+  "script" : {
+    "name" : "linux_app_ssl_certs.pl",
+    "timeout" : "3600",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Puerto",
+        "default" : "443"
+      },
+      {
+        "prefix" : "-t",
+        "descr" : "Protocolo",
+        "default" : "https"
+      }
+    ],
+    "cfg" : "1",
+    "tip" : "Este escript permite obtener informacion relevante sobre el certificado digital instalado en el equipo. Sus parámetros de ejecución son:<b\ncnm@cnm:/opt/cnm/xagent/base# ./linux_app_ssl_certs.pl -h\nlinux_app_ssl_certs.pl 1.0\n\nlinux_app_ssl_certs.pl -n IP -p port -t type [-v]\nlinux_app_ssl_certs.pl -h  : Ayuda\n\n-n    IP/Host\n-p    Port\n-t    Protocol type (https|smtp|pop3|imap|ftp)\n-v    Verbose\n"
+  },
+  "apps" : [
+    {
+      "aname" : "app_ssl_certs",
+      "name" : "OBTENER INFORMACION DE LOS CERTIFICADOS DIGITALES",
+      "subtype" : "Win",
+      "apptype" : "IPSERV.SSL",
+      "platform" : "win",
+      "tip" : "Obtiene los datos relevantes a los certificados digitales instalados en el equipo"
+    }
+  ]
+}

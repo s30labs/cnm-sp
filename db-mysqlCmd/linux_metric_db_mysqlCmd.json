@@ -1,0 +1,52 @@
+{
+  "version" : 1,
+  "plugin" : "db-mysqlCmd",
+  "module" : "linux_metric_db_mysqlCmd",
+  "script" : {
+    "name" : "linux_metric_db_mysqlCmd.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-host",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-port",
+        "descr" : "Puerto",
+        "value" : "3306"
+      },
+      {
+        "prefix" : "-user",
+        "descr" : "Usuario",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-pwd",
+        "descr" : "Clave",
+        "type" : "secret"
+      },
+      {
+        "prefix" : "-sqlcmd",
+        "descr" : "Comando SQL"
+      },
+      {
+        "prefix" : "-tag",
+        "descr" : "Tag"
+      },
+      {
+        "prefix" : "-label",
+        "descr" : "Metrica"
+      },
+      {
+        "prefix" : "-db",
+        "descr" : "Base de Datos"
+      }
+    ],
+    "tip" : "Allows SQL command execution on MySQL Server. Useful for creating custom metrics returning a numeric value.\n\nThe parameters are:\n\n linux_metric_db_mysqlCmd.pl -host 1.1.1.1 -db MYDATABASE -user user1 -pwd mysecret -sqlcmd \"SELECT COUNT(*) AS Usuarios FROM users\" [-port 3306] [-tag 001] [-label Usuarios]\n linux_metric_db_mysqlCmd.pl -h  : Help\n\n -host       : Database Server Host\n -port       : Port (default 3306)\n -db         : Database\n -user       : DB User\n -pwd        : DB User Password\n -sqlcmd     : SQL Sentence (each column is a metric: its name is the label)\n -tag        : Tag associated with the metric (several, separated by ,)\n -label      : Label associated with the metric (several, separated by ,)\n -cols       : Columns of the query, separated by ;\n -v/-verbose : Verbose output (debug, without the password)\n -h/-help    : Help\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}

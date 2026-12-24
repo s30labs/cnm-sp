@@ -25,7 +25,7 @@ Si no se especifican Index y Filtro. Devuelve todas las instancias:
 <CurrentUsage.E> CurrentUsage = 968
 <PeakUsage.C> PeakUsage = 235
 <PeakUsage.E> PeakUsage = 2260
-Si se especifican (-i Name -f "C:\pagefile.sys"), devuelve s√lo la especificada:
+Si se especifican (-i Name -f "C:\pagefile.sys"), devuelve s√≥lo la especificada:
 <AllocatedBaseSize.C> AllocatedBaseSize = 512
 <CurrentUsage.C> CurrentUsage = 134
 <PeakUsage.C> PeakUsage = 235

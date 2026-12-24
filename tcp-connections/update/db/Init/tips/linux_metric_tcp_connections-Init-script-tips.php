@@ -2,7 +2,7 @@
       $TIPS[]=array(
          'id_ref' => 'linux_metric_tcp_connections.pl',  'tip_type' => 'script', 'url' => '',
          'date' => '',     'tip_class' => 1, 'name' => 'Descripcion',
-         'descr' => 'Este script permite obtener las sesiones TCP reportadas en relac√on a los puertos servidores especificados.
+         'descr' => 'Este script permite obtener las sesiones TCP reportadas en relaci√≥n a los puertos servidores especificados.
 
 Las sesiones se  agrupan por "Established, Listen, Time Wait, Others".
 <001.22> Established in port 22 <002.22> Listen in port 22 <003.22> Time Wait in port 22 <004.22> Other in port 22

@@ -1,0 +1,119 @@
+{
+  "version" : 1,
+  "plugin" : "wmi-perfOS",
+  "module" : "linux_metric_wmi_perfOS",
+  "script" : {
+    "name" : "linux_metric_wmi_perfOS.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-n",
+        "descr" : "IP",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-u",
+        "descr" : "User",
+        "default" : "$sec.wmi.user"
+      },
+      {
+        "prefix" : "-p",
+        "descr" : "Clave",
+        "type" : "secret",
+        "default" : "$sec.wmi.pwd"
+      }
+    ],
+    "tip" : "Este script permite obtener valores de performance de un equipo con SO Windows a partir de diferentes clases WMI (Win32_PerfFormattedData_PerfOS_Cache, Win32_PerfFormattedData_PerfOS_Memory, Win32_PerfFormattedData_PerfOS_Processor, Win32_PerfFormattedData_PerfOS_PagingFile o Win32_PerfFormattedData_PerfOS_System).Sus parámetros de ejecución son:\nroot@cnm-devel:/opt/cnm/xagent/base# ./linux_metric_wmi_perfOS.pl -h\nlinux_metric_wmi_perfOS.pl 1.0\n\nlinux_metric_wmi_perfOS.pl -n IP -u user -p pwd [-d domain]\nlinux_metric_wmi_perfOS.pl -n IP -u domain/user -p pwd\nlinux_metric_wmi_perfOS.pl -h  : Ayuda\n\n-n    IP remota\n-u    user\n-p    pwd\n-d    Dominio\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "defaults" : {
+    "apptype" : "SO.WINDOWS",
+    "range" : "wmi-check"
+  },
+  "metrics" : [
+    {
+      "subtype" : "xagt_004500",
+      "description" : "WMI - PROCESOS",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "Processes",
+      "items" : "Processes",
+      "vlabel" : "Num",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza el número de procesos corriendo en un equipo a partir del atributo <strong>Processes</strong> de la clase WMI <strong>Win32_PerfFormattedData_PerfOS_System</strong>.\nEs válida para sistemas Windows."
+    },
+    {
+      "subtype" : "xagt_004501",
+      "description" : "WMI - THREADS",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "Threads",
+      "items" : "Threads",
+      "vlabel" : "Num",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza el número de threads arrancados en un equipo a partir del atributo <strong>Threads</strong> de la clase WMI <strong>Win32_PerfFormattedData_PerfOS_System</strong>.\nEs válida para sistemas Windows."
+    },
+    {
+      "subtype" : "xagt_004502",
+      "description" : "WMI - LLAMADAS AL SO",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "SystemCallsPersec",
+      "items" : "SystemCallsPersec",
+      "vlabel" : "Num",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza el número de llamadas al sistema operativo a partir del atributo <strong>SystemCallsPersec<strong> de la clase WMI <strong>Win32_PerfFormattedData_PerfOS_System<strong>.\nEs válida para sistemas Windows."
+    },
+    {
+      "subtype" : "xagt_004503",
+      "description" : "WMI - CAMBIOS DE CONTEXTO",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "ContextSwitchesPersec",
+      "items" : "ContextSwitchesPersec",
+      "vlabel" : "Num",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza el número de cambios de contexto producidos en el sistema operativo a partir del atributo <strong>ContextSwitchesPersec</strong> de la clase WMI <strong>Win32_PerfFormattedData_PerfOS_System</strong>.\nEs válida para sistemas Windows."
+    },
+    {
+      "subtype" : "xagt_004504",
+      "description" : "WMI - COLA DE PROCESO",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "ProcessorQueueLength",
+      "items" : "ProcessorQueueLength",
+      "vlabel" : "Num",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza la longitud de la cola de procesos del sistema operativo a partir del atributo <strong>ProcessorQueueLength</strong> de la clase WMI <strong>Win32_PerfFormattedData_PerfOS_System</strong>.\nEs válida para sistemas Windows."
+    },
+    {
+      "subtype" : "xagt_004505",
+      "description" : "WMI - USO DE CPU",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "PercentProcessorTime",
+      "items" : "PercentProcessorTime",
+      "vlabel" : "Perc",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Métrica que monitoriza el porcentaje de tiempo en que el procesador esta ejecutando un hilo. Es un indicador de la actividad del procesador. Se obtiene a partir del atributo <strong>PercentProcessorTime</strong> de la clase WMI <strong>Win32_PerfFormattedData_PerfOS_System</strong>.\nEs válida para sistemas Windows."
+    },
+    {
+      "subtype" : "xagt_004506",
+      "description" : "WMI - PAGINACION DE MEMORIA",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "PagesPersec|PageFaultsPersec",
+      "esp" : "o1|o2",
+      "items" : "PagesPersec|PageFaultsPersec",
+      "vlabel" : "Num",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "Pages/sec is the rate at which pages are read from or written to disk to resolve hard page faults. This counter is a primary indicator of the kinds of faults that cause system-wide delays and Page Faults/sec is the average number of pages faulted per second. It is measured in number of pages faulted per second because only one page is faulted in each fault operation, hence this is also equal to the number of page fault operations. Captured from <strong>PagesPersec, PageFaultsPersec</strong> counters of the WMI class<strong>Win32_PerfFormattedData_PerfOS_System</strong>.\nThis metric is valid only on Windows Systems."
+    },
+    {
+      "subtype" : "xagt_004508",
+      "description" : "WMI - USO DE MEMORIA",
+      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tag" : "TotalPhysicalMemory|AvailableBytes",
+      "esp" : "o1|o2",
+      "items" : "TotalPhysicalMemory (Bytes)|AvailableBytes (Bytes)",
+      "vlabel" : "Num",
+      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
+      "tip" : "AvailableBytes is the amount of physical memory, in bytes, immediately available for allocation to a process or for system use. It is equal to the sum of memory assigned to the standby (cached), free and zero page lists, is captured from <strong>AvailableBytes</strong> counters of the WMI class <strong>Win32_PerfFormattedData_PerfOS_Memory</strong>. MemoryCapacity is the physical memory size in bytes is captured from <strong>AvailableBytes</strong> counters of the WMI class <strong>Win32_PhysicalMemory</strong>.\nThis metric is valid only on Windows Systems."
+    }
+  ]
+}

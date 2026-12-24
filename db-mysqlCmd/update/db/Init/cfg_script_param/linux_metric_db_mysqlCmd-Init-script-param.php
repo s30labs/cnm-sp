@@ -8,7 +8,7 @@
       $CFG_SCRIPT_PARAM[]=array(
 	      'hparam' => 'd8550d21', 'position' => '1', 'param_type' => '0',
    	   'script' => 'linux_metric_db_mysqlCmd.pl',
-      	'prefix' => '-port', 'descr' => 'Puerto', 'value' => '1433',
+      	'prefix' => '-port', 'descr' => 'Puerto', 'value' => '3306',
       );
 
       $CFG_SCRIPT_PARAM[]=array(

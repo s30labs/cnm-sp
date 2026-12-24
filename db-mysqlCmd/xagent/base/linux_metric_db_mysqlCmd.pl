@@ -2,25 +2,27 @@
 BEGIN { $main::MYHEADER = <<MYHEADER;
 #--------------------------------------------------------------------
 # <CNMDOCU>
-# NAME:  linux_metric_db_mysqlCmd.pl.pl
+# NAME:  linux_metric_db_mysqlCmd.pl
 # AUTHOR: Fernando Marin <fmarin\@s30labs.com>
 # DATE: 27/01/2015
-# VERSION: 1.0
+# VERSION: 1.1
 #
 # DESCRIPTION:
-# Obtiene metricas de SO en un host remoto LINUX mediante una conexion  SSH 
+# Obtiene una metrica a partir de una consulta SQL a un servidor MySQL o MariaDB (cliente mysql).
+# Cada columna del resultado es una metrica: su nombre es la etiqueta (-label) y su valor, el dato.
 #
 # USAGE:
-# linux_metric_db_mysqlCmd.pl.pl -host 1.1.1.1 -db MYDATABASE -user user1 -pwd mysecret -sqlcmd "SET NOCOUNT ON;SELECT COUNT(xx) AS 001 FROM ttt FOR JSON AUTO" [-port 1433] [-tag 001] [-label "Number of users"]
-# linux_metric_db_mysqlCmd.pl.pl -h  : Help
+# linux_metric_db_mysqlCmd.pl -host 1.1.1.1 -db MYDATABASE -user user1 -pwd mysecret -sqlcmd "SELECT COUNT(*) AS Usuarios FROM users" [-port 3306] [-tag 001] [-label Usuarios]
+# linux_metric_db_mysqlCmd.pl -h  : Help
 #
 # -host       : Database Server Host
-# -port       : Port (default 1433)
+# -port       : Port (default 3306)
+# -db         : Database
 # -user       : DB User
 # -pwd	     : DB User Password
 # -sqlcmd     : SQL Sentence
-# -tag        : Tag associated with the metric
-# -label      : Label associated with the metric
+# -tag        : Tag associated with the metric (several, separated by ,)
+# -label      : Label associated with the metric (several, separated by ,)
 # -cols       : Columns of the query. Separated by ;
 # -v/-verbose : Verbose output (debug)
 # -h/-help    : Help
@@ -69,7 +71,7 @@ $script->host($ip);
 my $sqlcmd = ($opts{'sqlcmd'}) ? $opts{'sqlcmd'} : $script->usage($main::MYHEADER);
 $script->sqlcmd($sqlcmd);
 
-my $port = ((defined $opts{'port'}) && ($opts{'port'})=~/\d+/) ? $opts{'port'} : 1433;
+my $port = ((defined $opts{'port'}) && ($opts{'port'})=~/\d+/) ? $opts{'port'} : 3306;
 $script->port($port);
 
 my $user = (defined $opts{'user'}) ? $opts{'user'} : '';
@@ -83,9 +85,12 @@ my @fields=(defined $opts{'cols'}) ? split(';',$opts{'cols'}) : [];
 my $json = (defined $opts{'cols'}) ? 0 : 1;
  
 if ($VERBOSE) { 
+	# The password is never written, not even in verbose mode
+	my %shown = %opts;
+	$shown{'pwd'} = '***' if (defined $shown{'pwd'});
 	print "PARAMETERS *****\n";
-	print Dumper (\%opts);
-	print "ip=$ip port=$port user=$user pwd=$pwd sqlcmd=$sqlcmd json=$json\n"; 
+	print Dumper (\%shown);
+	print "ip=$ip port=$port user=$user pwd=*** sqlcmd=$sqlcmd json=$json\n"; 
 	print "*****\n";
 }
 

@@ -1,0 +1,29 @@
+{
+  "version" : 1,
+  "plugin" : "tcp-connections",
+  "module" : "linux_metric_tcp_connections",
+  "script" : {
+    "name" : "linux_metric_tcp_connections.pl",
+    "proxy_type" : "linux",
+    "proxy_user" : "www-data",
+    "proxy_pwd" : "cnm123",
+    "params" : [
+      {
+        "prefix" : "-ip",
+        "descr" : "IP Address",
+        "type" : "ip"
+      },
+      {
+        "prefix" : "-sport",
+        "descr" : "TCP Server Port"
+      },
+      {
+        "prefix" : "-cport",
+        "descr" : "TCP Client Port"
+      }
+    ],
+    "tip" : "Este script permite obtener las sesiones TCP reportadas en relación a los puertos servidores especificados.\n\nLas sesiones se  agrupan por \"Established, Listen, Time Wait, Others\".\n<001.22> Established in port 22 <002.22> Listen in port 22 <003.22> Time Wait in port 22 <004.22> Other in port 22\n\nSus parámetros de ejecución son:\n\n linux_metric_tcp_connections.pl -ip 86.109.126.250 -port 22\n linux_metric_tcp_connections.pl -h\n\n -id\n      ID del dispositivo sobre el que se ejecuta el script. Los dispositivos deben tenere definido un campo URL de tipo listaa con las URLs a monitorizar.\n -n, -name\n      Nombre del dispositivo sobre el que se ejecuta el script. Los dispositivos deben tenere definido un campo URL de tipo listaa con las URLs a monitorizar.\n -d, -domain\n      Nombre del dispositivo sobre el que se ejecuta el script. Los dispositivos deben tenere definido un campo URL de tipo listaa con las URLs a monitorizar.\n -u, -url\n      URL sobre la que se hace la peticion\n -pattern\n      Patron de busqueda.  Contiene una cadena de texto que se busca dentro del contenido de la pagina.\n -v, -verbose\n      Muestra informacion extra(debug)\n -h, -help\n      Ayuda\n -l\n      Lista las metricas que obtiene (es necesario especificar u,url,n o id)\n",
+    "out_files" : "__OUT_FILES__"
+  },
+  "metrics" : []
+}
