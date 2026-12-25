@@ -1,58 +1,36 @@
 {
-  "version" : 1,
-  "plugin" : "wmi-RDSLicenses",
-  "module" : "linux_metric_wmi_RDSLicenses",
-  "script" : {
-    "name" : "linux_metric_wmi_RDSLicenses.pl",
-    "proxy_type" : "linux",
-    "proxy_user" : "www-data",
-    "proxy_pwd" : "cnm123",
-    "params" : [
+  "version": 1,
+  "plugin": "wmi-RDSLicenses",
+  "module": "linux_metric_wmi_RDSLicenses",
+  "script": {
+    "name": "linux_metric_wmi_RDSLicenses.pl",
+    "proxy_type": "linux",
+    "proxy_user": "www-data",
+    "proxy_pwd": "cnm123",
+    "params": [
       {
-        "prefix" : "-n",
-        "descr" : "IP",
-        "type" : "ip"
+        "prefix": "-n",
+        "descr": "IP",
+        "type": "ip"
       },
       {
-        "prefix" : "-u",
-        "descr" : "User",
-        "default" : "$sec.wmi.user"
+        "prefix": "-u",
+        "descr": "User",
+        "default": "$sec.wmi.user"
       },
       {
-        "prefix" : "-p",
-        "descr" : "Clave",
-        "type" : "secret",
-        "default" : "$sec.wmi.pwd"
+        "prefix": "-p",
+        "descr": "Clave",
+        "type": "secret",
+        "default": "$sec.wmi.pwd"
       }
     ],
-    "tip" : "Este script permite obtener metricas relativas a las licencias asignadas por un servidor RDS en un equipo con SO Windows a partir de la clase WMI (Win32_TSIssued_License). Sus parámetros de ejecución son:\nroot@cnm-devel:/opt/cnm/xagent/base# ./linux_metric_wmi_RDSLicenses.pl -h\nlinux_metric_wmi_RDSLicenses.pl 1.0\n\nlinux_metric_wmi_RDSLicenses.pl -n IP -u user -p pwd [-d domain]\nlinux_metric_wmi_RDSLicenses.pl -n IP -u domain/user -p pwd\nlinux_metric_wmi_RDSLicenses.pl -h  : Ayuda\n\n-n    IP remota\n-u    user\n-p    pwd\n-d    Dominio\n",
-    "out_files" : "__OUT_FILES__"
+    "tip": "Este script permite obtener metricas relativas a las licencias asignadas por un servidor RDS en un equipo con SO Windows a partir de la clase WMI (Win32_TSIssued_License). Sus parámetros de ejecución son:\nroot@cnm-devel:/opt/cnm/xagent/base# ./linux_metric_wmi_RDSLicenses.pl -h\nlinux_metric_wmi_RDSLicenses.pl 1.0\n\nlinux_metric_wmi_RDSLicenses.pl -n IP -u user -p pwd [-d domain]\nlinux_metric_wmi_RDSLicenses.pl -n IP -u domain/user -p pwd\nlinux_metric_wmi_RDSLicenses.pl -h  : Ayuda\n\n-n    IP remota\n-u    user\n-p    pwd\n-d    Dominio\n",
+    "out_files": "__OUT_FILES__"
   },
-  "defaults" : {
-    "apptype" : "SO.WINDOWS",
-    "vlabel" : "Num",
-    "range" : "wmi-check"
+  "defaults": {
+    "apptype": "SO.WINDOWS",
+    "vlabel": "Num"
   },
-  "metrics" : [
-    {
-      "subtype" : "xagt_00451A",
-      "description" : "WMI - LICENCIAS RDS POR ESTADO",
-      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
-      "tag" : "001.ACTIVE|001.CONCURRENT|001.PENDING|001.REVOKED|001.TEMP|001.UNK|001.UPGRADE",
-      "esp" : "o1|o2|o3|o4|o5|o6|o7",
-      "items" : "Active|Concurrent|Pending|Revoked|Temp|Unknown|Upgrade",
-      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
-      "tip" : "Métrica que monitoriza el númo de licencias asignadas por estado a partir del atributos <strong>Status</strong> de la clase WMI <strong>Win32_TSIssuedLicense</strong>.\nEs válida para sistemas Windows."
-    },
-    {
-      "subtype" : "xagt_00451B",
-      "description" : "WMI - LICENCIAS RDS ACTIVAS",
-      "params" : "[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
-      "tag" : "002.total|002.sIssuedToUser|002.sIssuedToComputer",
-      "esp" : "o1|o2|o3",
-      "items" : "Total|sIssuedToUser|sIssuedToComputer",
-      "myrange" : "wmi-check,[-n;IP;;2]:[-u;Usuario;$sec.wmi.user;1]:[-p;Clave;$sec.wmi.pwd;1]",
-      "tip" : "Métrica que monitoriza elnumero de licencias activas asignadas usando los atributos <strong>sIssuedToUser, sIssuedToComputer</strong> de la clase WMI <strong>Win32_TSIssuedLicense</strong>.\nEs válida para sistemas Windows."
-    }
-  ]
+  "metrics": []
 }

@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "plugin": "pack-rds",
+  "module": "linux_metric_wmi_RDSCfg",
+  "usa": "wmi-RDSCfg",
+  "defaults": {
+    "apptype": "SO.WINDOWS",
+    "vlabel": "Num",
+    "include": "0"
+  },
+  "metrics": [
+    {
+      "subtype": "xagt_004515",
+      "description": "WMI - SESIONES REMOTAS",
+      "tag": "TotalSessions|DisconnectedSessions",
+      "esp": "o1|o2",
+      "items": "TotalSessions|DisconnectedSessions",
+      "tip": "Número total de sesiones de Escritorio remoto y número de sesiones desconectadas, a partir de los atributos <strong>TotalSessions</strong> y <strong>DisconnectedSessions</strong> de la clase WMI <strong>Win32_TerminalService</strong>.\nEs válida para servidores Windows con Servicios de Escritorio remoto."
+    }
+  ]
+}

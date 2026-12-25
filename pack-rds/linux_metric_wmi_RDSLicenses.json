@@ -1,0 +1,29 @@
+{
+  "version": 3,
+  "plugin": "pack-rds",
+  "module": "linux_metric_wmi_RDSLicenses",
+  "usa": "wmi-RDSLicenses",
+  "defaults": {
+    "apptype": "SO.WINDOWS",
+    "vlabel": "Num",
+    "include": "0"
+  },
+  "metrics": [
+    {
+      "subtype": "xagt_00451A",
+      "description": "WMI - LICENCIAS RDS POR ESTADO",
+      "tag": "001.ACTIVE|001.CONCURRENT|001.PENDING|001.REVOKED|001.TEMP|001.UNK|001.UPGRADE",
+      "esp": "o1|o2|o3|o4|o5|o6|o7",
+      "items": "Active|Concurrent|Pending|Revoked|Temp|Unknown|Upgrade",
+      "tip": "Número de licencias de Escritorio remoto emitidas, por estado (activa, concurrente, pendiente, revocada, temporal, desconocido y de actualización), a partir del atributo <strong>LicenseStatus</strong> de la clase WMI <strong>Win32_TSIssuedLicense</strong>.\nEs válida para el servidor de licencias de Escritorio remoto."
+    },
+    {
+      "subtype": "xagt_00451B",
+      "description": "WMI - LICENCIAS RDS ACTIVAS",
+      "tag": "002.total|002.sIssuedToUser|002.sIssuedToComputer",
+      "esp": "o1|o2|o3",
+      "items": "Total|sIssuedToUser|sIssuedToComputer",
+      "tip": "Número de licencias de Escritorio remoto activas: el total, las emitidas a un usuario y las emitidas a un equipo, a partir de los atributos <strong>LicenseStatus</strong>, <strong>sIssuedToUser</strong> y <strong>sIssuedToComputer</strong> de la clase WMI <strong>Win32_TSIssuedLicense</strong>.\nEs válida para el servidor de licencias de Escritorio remoto."
+    }
+  ]
+}

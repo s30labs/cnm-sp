@@ -1,0 +1,10 @@
+#!/bin/bash
+# Generado por cnm-control plugin build: no editar; se cambia el descriptor (.json)
+# El pack pack-rds usa scripts de otros plugins: sin ellos y sus parametros en la base, no se instala.
+n=$(mysql -N -B onm -e "SELECT COUNT(*) FROM cfg_script_param WHERE script='linux_metric_wmi_RDSCfg.pl' AND hparam IN ('0170bdba','4b21ae2c','c5b42d5c')") || { echo "pre-install pack-rds: no se puede consultar la base"; exit 1; }
+[ "$n" = "3" ] || { echo "pre-install pack-rds: faltan en la base el script linux_metric_wmi_RDSCfg.pl o sus parametros ($n de 3): hay que instalar antes el plugin wmi-RDSCfg"; exit 1; }
+n=$(mysql -N -B onm -e "SELECT COUNT(*) FROM cfg_script_param WHERE script='linux_metric_wmi_RDSLicenses.pl' AND hparam IN ('1d14787f','aa4c22ba','e11642f1')") || { echo "pre-install pack-rds: no se puede consultar la base"; exit 1; }
+[ "$n" = "3" ] || { echo "pre-install pack-rds: faltan en la base el script linux_metric_wmi_RDSLicenses.pl o sus parametros ($n de 3): hay que instalar antes el plugin wmi-RDSLicenses"; exit 1; }
+n=$(mysql -N -B onm -e "SELECT COUNT(*) FROM cfg_script_param WHERE script='linux_metric_wmi_services.pl' AND hparam IN ('0bc9fccf','16edb13f','3a5cb0f8','c056e50e','d073067f')") || { echo "pre-install pack-rds: no se puede consultar la base"; exit 1; }
+[ "$n" = "5" ] || { echo "pre-install pack-rds: faltan en la base el script linux_metric_wmi_services.pl o sus parametros ($n de 5): hay que instalar antes el plugin wmi-services"; exit 1; }
+exit 0

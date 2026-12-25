@@ -1,0 +1,11 @@
+#!/bin/bash
+#-------------------------------------------------------------------------------------------
+# Instalacion del plugin /opt/cnm-sp/pack-rds
+#-------------------------------------------------------------------------------------------
+
+[ -f /opt/cnm-sp/pack-rds/pre-install ] && { /opt/cnm-sp/pack-rds/pre-install || exit $?; }
+
+/update/db/db-manage.php -p /opt/cnm-sp/pack-rds || exit $?
+
+[ -f /opt/cnm-sp/pack-rds/post-install ] && exec /opt/cnm-sp/pack-rds/post-install
+exit 0

@@ -1,0 +1,61 @@
+{
+  "version": 3,
+  "plugin": "pack-rds",
+  "module": "linux_metric_wmi_services",
+  "usa": "wmi-services",
+  "defaults": {
+    "apptype": "SO.WINDOWS",
+    "items": "Running(1)|Unknown(2)|Stopped(3)|Start Pending(4)|Stop Pending(5)|Continue Pending(6)|Pause Pending(7)|Paused(8)",
+    "esp": "MAP(1)(1,0,0,0,0,0,0,0)|MAP(2)(0,1,0,0,0,0,0,0)|MAP(3)(0,0,1,0,0,0,0,0)|MAP(4)(0,0,0,1,0,0,0,0)|MAP(5)(0,0,0,0,1,0,0,0)|MAP(6)(0,0,0,0,0,1,0,0)|MAP(7)(0,0,0,0,0,0,1,0)|MAP(8)(0,0,0,0,0,0,0,1)",
+    "vlabel": "Num",
+    "mtype": "STD_SOLID",
+    "include": "1"
+  },
+  "metrics": [
+    {
+      "subtype": "custom_62ee245d",
+      "description": "Service TermService",
+      "tag": "200.TermService",
+      "values": {
+        "-f": "TermService"
+      },
+      "tip": "Estado del servicio Windows <strong>TermService</strong> (Servicios de Escritorio remoto: acepta las conexiones RDP al equipo), a partir del atributo <strong>State</strong> de la clase WMI <strong>Win32_Service</strong>.\nMétrica sin instancias: el servicio es el del parámetro -f. Valores: Running(1), Unknown(2), Stopped(3), Start Pending(4), Stop Pending(5), Continue Pending(6), Pause Pending(7) y Paused(8)."
+    },
+    {
+      "subtype": "custom_403a1675",
+      "description": "Service SessionEnv",
+      "tag": "200.SessionEnv",
+      "values": {
+        "-f": "SessionEnv"
+      },
+      "tip": "Estado del servicio Windows <strong>SessionEnv</strong> (Configuración de Escritorio remoto: la configuración y las sesiones de Escritorio remoto), a partir del atributo <strong>State</strong> de la clase WMI <strong>Win32_Service</strong>.\nMétrica sin instancias: el servicio es el del parámetro -f. Valores: Running(1), Unknown(2), Stopped(3), Start Pending(4), Stop Pending(5), Continue Pending(6), Pause Pending(7) y Paused(8)."
+    },
+    {
+      "subtype": "custom_13fa428a",
+      "description": "Service UmRdpService",
+      "tag": "200.UmRdpService",
+      "values": {
+        "-f": "UmRdpService"
+      },
+      "tip": "Estado del servicio Windows <strong>UmRdpService</strong> (Redirector de puerto en modo usuario de Servicios de Escritorio remoto: impresoras, unidades y puertos en las sesiones RDP), a partir del atributo <strong>State</strong> de la clase WMI <strong>Win32_Service</strong>.\nMétrica sin instancias: el servicio es el del parámetro -f. Valores: Running(1), Unknown(2), Stopped(3), Start Pending(4), Stop Pending(5), Continue Pending(6), Pause Pending(7) y Paused(8)."
+    },
+    {
+      "subtype": "custom_6ac7ce72",
+      "description": "Service Tssdis",
+      "tag": "200.Tssdis",
+      "values": {
+        "-f": "Tssdis"
+      },
+      "tip": "Estado del servicio Windows <strong>Tssdis</strong> (Agente de conexión a Escritorio remoto (Connection Broker): reparte las sesiones entre los servidores y reconecta las desconectadas), a partir del atributo <strong>State</strong> de la clase WMI <strong>Win32_Service</strong>.\nMétrica sin instancias: el servicio es el del parámetro -f. Valores: Running(1), Unknown(2), Stopped(3), Start Pending(4), Stop Pending(5), Continue Pending(6), Pause Pending(7) y Paused(8)."
+    },
+    {
+      "subtype": "custom_bd2ff4bd",
+      "description": "Service RDMS",
+      "tag": "200.RDMS",
+      "values": {
+        "-f": "RDMS"
+      },
+      "tip": "Estado del servicio Windows <strong>RDMS</strong> (Administración de Escritorio remoto: la gestión centralizada de una implantación de Servicios de Escritorio remoto), a partir del atributo <strong>State</strong> de la clase WMI <strong>Win32_Service</strong>.\nMétrica sin instancias: el servicio es el del parámetro -f. Valores: Running(1), Unknown(2), Stopped(3), Start Pending(4), Stop Pending(5), Continue Pending(6), Pause Pending(7) y Paused(8)."
+    }
+  ]
+}
