@@ -1,0 +1,45 @@
+{
+  "version" : 4,
+  "plugin" : "ENT_13191_ONEACCESS",
+  "module" : "ENT_13191_ONEACCESS",
+  "defaults" : {
+    "class" : "ONEACCESS",
+    "apptype" : "NET.ONEACCESS",
+    "vlabel" : "num",
+    "enterprise" : "13191"
+  },
+  "snmp" : [
+    {
+      "subtype" : "oneaccess_cpu_usage",
+      "descr" : "USO DE CPU",
+      "items" : "oacSysCpuUsedOneMinuteValue",
+      "oid" : ".1.3.6.1.4.1.13191.10.3.3.1.2.3.1.4.IID",
+      "oidn" : "oacSysCpuUsedOneMinuteValue.IID",
+      "get_iid" : "oacSysCpuUsedIndex",
+      "range" : "ONEACCESS-SYS-MIB::oacSysCpuUsedCoresTable",
+      "cfg" : "2",
+      "tip" : "Mide: <strong>oacSysCpuUsedOneMinuteValue</strong> a partir de los siguientes atributos de la mib ONEACCESS-SYS-MIB:<br><br><strong>ONEACCESS-SYS-MIB::oacSysCpuUsedOneMinuteValue (GAUGE):</strong> \"Cpu load for the last minute period\"\n"
+    },
+    {
+      "subtype" : "oneaccess_mem_total",
+      "descr" : "USO DE MEMORIA",
+      "items" : "oacSysMemoryUsed.0",
+      "oid" : ".1.3.6.1.4.1.13191.10.3.3.1.1.4.0",
+      "oidn" : "ONEACCESS-SYS-MIB::oacSysMemoryUsed.0",
+      "range" : "ONEACCESS-SYS-MIB::oacSysMemoryUsed.0",
+      "tip" : "Mide: <strong>oacSysMemoryUsed.0</strong> a partir de los siguientes atributos de la mib ONEACCESS-SYS-MIB:<br><br><strong>ONEACCESS-SYS-MIB::oacSysMemoryUsed.0 (GAUGE):</strong> \"Used memory expressed in percent of the total memory size \"\n"
+    },
+    {
+      "subtype" : "oneaccess_radio_params",
+      "descr" : "PARAMETROS RADIO",
+      "items" : "oacCellSignalStrength|oacCellRSRQ|oacCellRSRP|oacCellSNR",
+      "oid" : ".1.3.6.1.4.1.13191.10.3.9.2.1.41.IID|.1.3.6.1.4.1.13191.10.3.9.2.1.43.IID|.1.3.6.1.4.1.13191.10.3.9.2.1.44.IID|.1.3.6.1.4.1.13191.10.3.9.2.1.45.IID",
+      "oidn" : "oacCellSignalStrength.IID|oacCellRSRQ.IID|oacCellRSRP.IID|oacCellSNR.IID",
+      "get_iid" : "oacCellModuleIndex",
+      "range" : "ONEACCESS-CELLULAR-MIB::oacCellRadioModuleTable",
+      "mtype" : "STD_ANAL",
+      "cfg" : "2",
+      "tip" : "Mide: <strong>oacCellSignalStrength|oacCellRSRQ|oacCellRSRP|oacCellSNR</strong> a partir de los siguientes atributos de la mib ONEACCESS-CELLULAR-MIB:<br><br><strong>ONEACCESS-CELLULAR-MIB::oacCellSignalStrength (GAUGE):</strong> \"Signal strength (dBm)\"\n<strong>ONEACCESS-CELLULAR-MIB::oacCellRSRQ (GAUGE):</strong> \"RSRQ (dB)\"\n<strong>ONEACCESS-CELLULAR-MIB::oacCellRSRP (GAUGE):</strong> \"RSRP (dBm)\"\n<strong>ONEACCESS-CELLULAR-MIB::oacCellSNR (GAUGE):</strong> \"SNR (dB)\"\n"
+    }
+  ]
+}

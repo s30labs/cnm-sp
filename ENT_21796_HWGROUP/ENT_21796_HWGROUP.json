@@ -1,0 +1,70 @@
+{
+  "version" : 4,
+  "plugin" : "ENT_21796_HWGROUP",
+  "module" : "ENT_21796_HWGROUP",
+  "defaults" : {
+    "get_iid" : "sensName",
+    "class" : "HWGROUP",
+    "apptype" : "NET.HWGROUP",
+    "vlabel" : "num",
+    "cfg" : "2",
+    "enterprise" : "21796"
+  },
+  "snmp" : [
+    {
+      "subtype" : "hwg_ste_status",
+      "descr" : "ESTADO DEL SENSOR",
+      "items" : "Ok(1)|OutLo(2)|OutHi(3)|AlarmLo(4)|AlarmHi(5)|Inv(0)",
+      "oid" : ".1.3.6.1.4.1.21796.4.1.3.1.3.IID",
+      "oidn" : "sensState.IID",
+      "range" : "STE-MIB::sensTable",
+      "itil_type" : "3",
+      "esp" : "MAP(1)(1,0,0,0,0,0)|MAP(2)(0,1,0,0,0,0)|MAP(3)(0,0,1,0,0,0)|MAP(4)(0,0,0,1,0,0)|MAP(5)(0,0,0,0,1,0)|MAP(0)(0,0,0,0,0,1)",
+      "mtype" : "STD_SOLID",
+      "tip" : "Mide: <strong>Ok(1)|OutLo(2)|OutHi(3)|AlarmLo(4)|AlarmHi(5)|Inv(0)</strong> a partir de los siguientes atributos de la mib STE-MIB:<br><br><strong>STE-MIB::sensState (GAUGE):</strong> \"The sensor state.\"\n"
+    },
+    {
+      "subtype" : "hwg_ste_temp",
+      "descr" : "VALOR DEL SENSOR HWG",
+      "items" : "Valor",
+      "oid" : ".1.3.6.1.4.1.21796.4.1.3.1.5.IID",
+      "oidn" : "sensValue.IID",
+      "range" : "STE-MIB::sensTable",
+      "esp" : "o1/10",
+      "tip" : "Mide: <strong>Valor</strong> a partir de los siguientes atributos de la mib STE-MIB:<br><br><strong>STE-MIB::sensValue (GAUGE):</strong> \"The integer (decimal * 10) representation\n \t\tof sensor value.\"\n"
+    }
+  ],
+  "apps" : [
+    {
+      "script" : "snmptable",
+      "aname" : "app_hwg_ste_table",
+      "name" : "VALORES DEL SENSOR",
+      "subtype" : "HWGROUP",
+      "descr" : "Muestra la tablacon lainformacion reportada por el sensor",
+      "range" : "STE-MIB::sensTable",
+      "params" : "[-n;IP;]",
+      "apptype" : "NET.HWGROUP",
+      "cmd" : "/opt/crawler/bin/libexec/snmptable -f 21796-STE-MIB-SENSOR-TABLE.xml -w xml  ",
+      "enterprise" : "21796",
+      "ipparam" : "[-n;IP;]",
+      "tip" : {
+        "descr" : "<strong>Muestra la tablacon lainformacion reportada por el sensor</strong><br>Utiliza la tabla SNMP STE-MIB::sensTable (Enterprise=21796)<br><br><strong>STE-MIB::sensName (GAUGE):</strong><br>\"The sensor name.\"\n<strong>STE-MIB::sensState (GAUGE):</strong><br>\"The sensor state.\"\n<strong>STE-MIB::sensString (GAUGE):</strong><br>\"The string representation of sensor value.\"\n<strong>STE-MIB::sensValue (GAUGE):</strong><br>\"The integer (decimal * 10) representation\n \t\tof sensor value.\"\n<strong>STE-MIB::sensSN (GAUGE):</strong><br>\"The sensor Serial number.\"\n<strong>STE-MIB::sensUnit (GAUGE):</strong><br>\"The sensor unit.\"\n<strong>STE-MIB::sensID (GAUGE):</strong><br>\"The sensor ID.\"\n",
+        "date" : "1446226126"
+      },
+      "param_values" : [
+        {
+          "value" : "21796-STE-MIB-SENSOR-TABLE.xml",
+          "hparam" : "20000008"
+        },
+        {
+          "value" : "json",
+          "hparam" : "20000009"
+        },
+        {
+          "value" : "",
+          "hparam" : "2000000a"
+        }
+      ]
+    }
+  ]
+}

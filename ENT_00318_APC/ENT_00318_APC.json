@@ -1,0 +1,83 @@
+{
+  "version" : 4,
+  "plugin" : "ENT_00318_APC",
+  "module" : "ENT_00318_APC",
+  "defaults" : {
+    "class" : "APC",
+    "apptype" : "HW.APC",
+    "enterprise" : "318"
+  },
+  "snmp" : [
+    {
+      "subtype" : "apc_bat_status",
+      "descr" : "ESTADO DE LA BATERIA",
+      "items" : "batteryNormal(2)|unknown(1)|batteryInFaultCondition(4)|batteryLow(3)",
+      "oid" : ".1.3.6.1.4.1.318.1.1.1.2.1.1.0",
+      "oidn" : "PowerNet-MIB::upsBasicBatteryStatus.0",
+      "range" : "PowerNet-MIB::upsBasicBatteryStatus.0",
+      "itil_type" : "4",
+      "esp" : "MAP(2)(1,0,0,0)|MAP(1)(0,1,0,0,)|MAP(4)(0,0,1,0,)|MAP(3)(0,0,0,1)",
+      "vlabel" : "estado",
+      "mtype" : "STD_SOLID",
+      "tip" : "Mide: <strong>batteryNormal(2)|unknown(1)|batteryInFaultCondition(4)|batteryLow(3)</strong> a partir de los siguientes atributos de la mib PowerNet-MIB:<br><br><strong>PowerNet-MIB::upsBasicBatteryStatus.0 (GAUGE):</strong> \"The status of the UPS batteries. A batteryLow(3) value \n        indicates the UPS will be unable to sustain the current \n        load, and its services will be lost if power is not restored.\n        The amount of run time in reserve at the time of low battery \n        can be configured by the upsAdvConfigLowBatteryRunTime.\n        A batteryInFaultCondition(4)value indicates that a battery \n        installed has an internal error condition.\"\n"
+    },
+    {
+      "subtype" : "apc_bat_time",
+      "descr" : "TIEMPO RESTANTE DE LA BATERIA",
+      "items" : "Tiempo restante operativo (min.)",
+      "oid" : ".1.3.6.1.4.1.318.1.1.1.2.2.3.0",
+      "oidn" : "PowerNet-MIB::upsAdvBatteryRunTimeRemaining.0",
+      "range" : "PowerNet-MIB::upsAdvBatteryRunTimeRemaining.0",
+      "esp" : "o1/60",
+      "vlabel" : "min",
+      "mtype" : "STD_AREA",
+      "tip" : "Mide: <strong>Tiempo restante operativo (min.)</strong> a partir de los siguientes atributos de la mib PowerNet-MIB:<br><br><strong>PowerNet-MIB::upsAdvBatteryRunTimeRemaining.0 (GAUGE):</strong> \"The UPS battery run time remaining before battery \n        exhaustion.\"\n"
+    },
+    {
+      "subtype" : "apc_comm_status",
+      "descr" : "ESTADO COMUNICACIONES AGENTE UPS",
+      "items" : "ok(1)|noComm(2)",
+      "oid" : ".1.3.6.1.4.1.318.1.1.1.8.1.0",
+      "oidn" : "PowerNet-MIB::upsCommStatus.0",
+      "range" : "PowerNet-MIB::upsCommStatus.0",
+      "itil_type" : "4",
+      "esp" : "MAP(1)(1,0,0,0)|MAP(3)(0,1,0,0,)|MAP(2)(0,0,1,0,)|MAP(4)(0,0,0,1)",
+      "vlabel" : "estado",
+      "mtype" : "STD_SOLID",
+      "tip" : "Mide: <strong>ok(1)|noComm(2)</strong> a partir de los siguientes atributos de la mib PowerNet-MIB:<br><br><strong>PowerNet-MIB::upsCommStatus.0 (GAUGE):</strong> \"The status of agents communication with UPS. \"\n"
+    },
+    {
+      "subtype" : "apc_load",
+      "descr" : "CARGA DE LA BATERIA",
+      "items" : "Carga de la UPS (%)",
+      "oid" : ".1.3.6.1.4.1.318.1.1.1.4.2.3.0",
+      "oidn" : "PowerNet-MIB::upsAdvOutputLoad.0",
+      "range" : "PowerNet-MIB::upsAdvOutputLoad.0",
+      "vlabel" : "perc",
+      "mtype" : "STD_AREA",
+      "tip" : "Mide: <strong>Carga de la UPS (%)</strong> a partir de los siguientes atributos de la mib PowerNet-MIB:<br><br><strong>PowerNet-MIB::upsAdvOutputLoad.0 (GAUGE):</strong> \"The current UPS load expressed in percent \n        of rated capacity.\"\n"
+    },
+    {
+      "subtype" : "apc_temperature",
+      "descr" : "TEMPERATURA INTERNA",
+      "items" : "Temperatura (Celsius)",
+      "oid" : ".1.3.6.1.4.1.318.1.1.1.2.2.2.0",
+      "oidn" : "PowerNet-MIB::upsAdvBatteryTemperature.0",
+      "range" : "PowerNet-MIB::upsAdvBatteryTemperature.0",
+      "vlabel" : "grados",
+      "mtype" : "STD_AREA",
+      "tip" : "Mide: <strong>Temperatura (Celsius)</strong> a partir de los siguientes atributos de la mib PowerNet-MIB:<br><br><strong>PowerNet-MIB::upsAdvBatteryTemperature.0 (GAUGE):</strong> \"The current internal UPS temperature expressed in \n        Celsius.\"\n"
+    },
+    {
+      "subtype" : "apc_voltage",
+      "descr" : "VOLTAJE DE LA BATERIA",
+      "items" : "Voltaje (Voltios)",
+      "oid" : ".1.3.6.1.4.1.318.1.1.1.2.2.8.0",
+      "oidn" : "PowerNet-MIB::upsAdvBatteryActualVoltage.0",
+      "range" : "PowerNet-MIB::upsAdvBatteryActualVoltage.0",
+      "vlabel" : "volts",
+      "mtype" : "STD_AREA",
+      "tip" : "Mide: <strong>Voltaje (Voltios)</strong> a partir de los siguientes atributos de la mib PowerNet-MIB:<br><br><strong>PowerNet-MIB::upsAdvBatteryActualVoltage.0 (GAUGE):</strong> \"The actual battery bus voltage in Volts.\"\n"
+    }
+  ]
+}

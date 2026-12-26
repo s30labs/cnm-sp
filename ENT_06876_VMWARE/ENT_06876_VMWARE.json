@@ -1,0 +1,252 @@
+{
+  "version" : 4,
+  "plugin" : "ENT_06876_VMWARE",
+  "module" : "ENT_06876_VMWARE",
+  "defaults" : {
+    "get_iid" : "vmwVmDisplayName",
+    "class" : "VMWARE",
+    "apptype" : "VIRTUAL.VMWARE",
+    "vlabel" : "num",
+    "cfg" : "2",
+    "enterprise" : "6876"
+  },
+  "snmp" : [
+    {
+      "subtype" : "vmware_mem_cfg",
+      "descr" : "MEMORIA CONFIGURADA EN VM",
+      "items" : "vmwVmMemSize",
+      "oid" : ".1.3.6.1.4.1.6876.2.1.1.5.IID",
+      "oidn" : "vmwVmMemSize.IID",
+      "range" : "VMWARE-VMINFO-MIB::vmwVmTable",
+      "tip" : "Mide: <strong>vmwVmMemSize</strong> a partir de los siguientes atributos de la mib VMWARE-VMINFO-MIB:<br><br><strong>VMWARE-VMINFO-MIB::vmwVmMemSize (GAUGE):</strong> \"Memory configured for this virtual machine. \n                  Memory > MAX Integer32 is reported as max integer32.\n                 VIM Property: memoryMB\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=config%2ehardware\"\n"
+    },
+    {
+      "subtype" : "vmware_vm_glob_mem",
+      "descr" : "MEMORIA GLOBAL DE TODAS LAS VM",
+      "items" : "running|notRunning",
+      "oid" : ".1.3.6.1.4.1.6876.2.1.1.8.IID|.1.3.6.1.4.1.6876.2.1.1.5.IID",
+      "oidn" : "vmwVmGuestState.IID|vmwVmMemSize.IID",
+      "range" : "VMWARE-VMINFO-MIB::vmwVmTable",
+      "esp" : "TABLE(SUM)(\"running\")|TABLE(SUM)(\"notRunning\")",
+      "tip" : "Mide: <strong>running|notRunning</strong> a partir de los siguientes atributos de la mib VMWARE-VMINFO-MIB:<br><br><strong>VMWARE-VMINFO-MIB::vmwVmGuestState (GAUGE):</strong> \"Operation mode of guest operating system. Values include:\n                   running  - Guest is running normally.\n                   shuttingdown - Guest has a pending shutdown command.\n                   resetting - Guest has a pending reset command.\n                   standby - Guest has a pending standby command.\n                   notrunning - Guest is not running.\n                   unknown - Guest information is not available.\n                 VIM Property: guestState\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=guest\"\n<strong>VMWARE-VMINFO-MIB::vmwVmMemSize (GAUGE):</strong> \"Memory configured for this virtual machine. \n                  Memory > MAX Integer32 is reported as max integer32.\n                 VIM Property: memoryMB\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=config%2ehardware\"\n"
+    },
+    {
+      "subtype" : "vmware_vm_glob_status",
+      "descr" : "ESTADO GLOBAL DE TODAS LAS VM",
+      "items" : "running|notRunning",
+      "oid" : ".1.3.6.1.4.1.6876.2.1.1.8.IID",
+      "oidn" : "vmwVmGuestState.IID",
+      "range" : "VMWARE-VMINFO-MIB::vmwVmTable",
+      "esp" : "TABLE(MATCH)(\"running\")|TABLE(MATCH)(\"notRunning\")",
+      "tip" : "Mide: <strong>running|notRunning</strong> a partir de los siguientes atributos de la mib VMWARE-VMINFO-MIB:<br><br><strong>VMWARE-VMINFO-MIB::vmwVmGuestState (GAUGE):</strong> \"Operation mode of guest operating system. Values include:\n                   running  - Guest is running normally.\n                   shuttingdown - Guest has a pending shutdown command.\n                   resetting - Guest has a pending reset command.\n                   standby - Guest has a pending standby command.\n                   notrunning - Guest is not running.\n                   unknown - Guest information is not available.\n                 VIM Property: guestState\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=guest\"\n"
+    },
+    {
+      "subtype" : "vmware_vm_status",
+      "descr" : "ESTADO DE VM",
+      "items" : "running|notRunning",
+      "oid" : ".1.3.6.1.4.1.6876.2.1.1.8.IID",
+      "oidn" : "vmwVmGuestState.IID",
+      "range" : "VMWARE-VMINFO-MIB::vmwVmTable",
+      "esp" : "MAPS(\"running\")(1,0)|MAPS(\"notRunning\")(0,1)",
+      "mtype" : "STD_SOLID",
+      "tip" : "Mide: <strong>running|notRunning</strong> a partir de los siguientes atributos de la mib VMWARE-VMINFO-MIB:<br><br><strong>VMWARE-VMINFO-MIB::vmwVmGuestState (GAUGE):</strong> \"Operation mode of guest operating system. Values include:\n                   running  - Guest is running normally.\n                   shuttingdown - Guest has a pending shutdown command.\n                   resetting - Guest has a pending reset command.\n                   standby - Guest has a pending standby command.\n                   notrunning - Guest is not running.\n                   unknown - Guest information is not available.\n                 VIM Property: guestState\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=guest\"\n"
+    }
+  ],
+  "apps" : [
+    {
+      "script" : "snmptable",
+      "aname" : "app_vmware_get_info",
+      "name" : "INFORMACION BASICA VMWARE",
+      "subtype" : "VMWARE",
+      "descr" : "Muestra informacion basica sobre el equipo",
+      "range" : "VMWARE-SYSTEM-MIB::vmwProdName.0",
+      "params" : "[-n;IP;]",
+      "apptype" : "VIRTUAL.VMWARE",
+      "cmd" : "/opt/crawler/bin/libexec/snmptable -f 06876-VMWARE-get-info.xml -w xml  ",
+      "enterprise" : "06876",
+      "ipparam" : "[-n;IP;]",
+      "tip" : {
+        "descr" : "<strong>Muestra informacion basica sobre el equipo</strong><br>Utiliza atributos de la mib VMWARE-SYSTEM-MIB:<br><br><strong>VMWARE-SYSTEM-MIB::vmwProdName (GAUGE):</strong>&nbsp;\"This products name.\n          VIM Property: AboutInfo.name\n          https://esx.example.com/mob/?moid=ServiceInstance&doPath=content%2eabout\"\n<br><strong>VMWARE-SYSTEM-MIB::vmwProdVersion (GAUGE):</strong>&nbsp;\"The products version release identifier. Format is Major.Minor.Update\n          VIM Property: AboutInfo.version\n          https://esx.example.com/mob/?moid=ServiceInstance&doPath=content%2eabout\"\n<br><strong>VMWARE-SYSTEM-MIB::vmwProdOID (GAUGE):</strong>&nbsp;<br><strong>VMWARE-SYSTEM-MIB::vmwProdBuild (GAUGE):</strong>&nbsp;\"This identifier represents the most specific identifier.\n          VIM Property: AboutInfo.build\n          https://esx.example.com/mob/?moid=ServiceInstance&doPath=content%2eabout\"\n<br>",
+        "date" : "1587750353"
+      },
+      "param_values" : [
+        {
+          "value" : "06876-VMWARE-get-info.xml",
+          "hparam" : "20000008"
+        },
+        {
+          "value" : "json",
+          "hparam" : "20000009"
+        },
+        {
+          "value" : "",
+          "hparam" : "2000000a"
+        }
+      ]
+    },
+    {
+      "script" : "snmptable",
+      "aname" : "app_vmware_vminfo_table",
+      "name" : "MAQUINAS VIRTUALES CONFIGURADAS EN EL SISTEMA",
+      "subtype" : "VMWARE",
+      "descr" : "Muestra las maquinas virtuales configuradas en el sistema",
+      "range" : "VMWARE-VMINFO-MIB::vmwVmTable",
+      "params" : "[-n;IP;]",
+      "apptype" : "VIRTUAL.VMWARE",
+      "cmd" : "/opt/crawler/bin/libexec/snmptable -f 06876-VMWARE-VMINFO-MIB.xml -w xml  ",
+      "enterprise" : "06876",
+      "ipparam" : "[-n;IP;]",
+      "tip" : {
+        "descr" : "<strong>Muestra las maquinas virtuales configuradas en el sistema</strong><br>Utiliza la tabla SNMP VMWARE-VMINFO-MIB::vmwVmTable (Enterprise=06876)<br><br><strong>VMWARE-VMINFO-MIB::vmwVmDisplayName (GAUGE):</strong><br>\"Name by which this vm is displayed. It is not guaranteed to be unique.\n                  MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=summary%2eguest\"\n<strong>VMWARE-VMINFO-MIB::vmwVmConfigFile (GAUGE):</strong><br>\"Path to the configuration file for this vm expressed as a fully\n                  qualified path name in POSIX or DOS extended format\n                  VM Config file File name:\n                  MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=config%2efiles\n                  VM Datastore containing the filename:\n                  MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=config%2edatastoreUrl\"\n<strong>VMWARE-VMINFO-MIB::vmwVmGuestOS (GAUGE):</strong><br>\"Operating system running on this vm. This value corresponds to the\n                  value specified when creating the VM and unless set correctly may differ\n                  from the actual OS running. Will return one of the values if set in order:\n                    Vim.Vm.GuestInfo.guestFullName\n                    Vim.Vm.GuestInfo.guestId\n                    Vim.Vm.GuestInfo.guestFamily\n                  MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=guest \n                       where moid = vmwVmIdx.\n                  If VMware Tools is not running, value will be of form E: error message\"\n<strong>VMWARE-VMINFO-MIB::vmwVmMemSize (GAUGE):</strong><br>\"Memory configured for this virtual machine. \n                  Memory > MAX Integer32 is reported as max integer32.\n                 VIM Property: memoryMB\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=config%2ehardware\"\n<strong>VMWARE-VMINFO-MIB::vmwVmState (GAUGE):</strong><br>\"Power state of the virtual machine.\n                 VIM Property: powerState\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=summary%2eruntime\"\n<strong>VMWARE-VMINFO-MIB::vmwVmGuestState (GAUGE):</strong><br>\"Operation mode of guest operating system. Values include:\n                   running  - Guest is running normally.\n                   shuttingdown - Guest has a pending shutdown command.\n                   resetting - Guest has a pending reset command.\n                   standby - Guest has a pending standby command.\n                   notrunning - Guest is not running.\n                   unknown - Guest information is not available.\n                 VIM Property: guestState\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=guest\"\n<strong>VMWARE-VMINFO-MIB::vmwVmCpus (GAUGE):</strong><br>\"Number of virtual CPUs assigned to this virtual machine.\n                 VIM Property: numCPU \n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=config%2ehardware\"\n<strong>VMWARE-VMINFO-MIB::vmwVmUUID (GAUGE):</strong><br>\"A unique identifier for this VM. Must be unique across a set of ESX systems\n \t         managed by an instance of vSphere Center. \n                  Example value: 564d95d4-bff7-31fd-f20f-db2d808a8b32\n                  VIM Property: uuid \n                  MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=config\"\n",
+        "date" : "1587750353"
+      },
+      "param_values" : [
+        {
+          "value" : "06876-VMWARE-VMINFO-MIB.xml",
+          "hparam" : "20000008"
+        },
+        {
+          "value" : "json",
+          "hparam" : "20000009"
+        },
+        {
+          "value" : "",
+          "hparam" : "2000000a"
+        }
+      ]
+    }
+  ],
+  "traps" : [
+    {
+      "subtype" : "VMWARE-TRAPS-MIB::vmHBDetected",
+      "descr" : "RECUPERADO HEATBEAT CON EL HOST",
+      "class" : "VMWARE",
+      "apptype" : "VIRTUAL.VMWARE",
+      "enterprise" : "ent.6876",
+      "tip" : {
+        "name" : "CNM-Info",
+        "descr" : "\"This trap is sent when a virtual machine detects or regains the guest heartbeat.\"\nv1: <strong>vmID</strong><br>\"This holds the same value as vmwVmVMID of the affected vm generating the trap.\n          to allow polling of the affected vm in vmwVmTable.\"\n<br>Integer32\n   <br>v2: <strong>vmConfigFile</strong><br>\"This is the path to the config file of the affected vm generating the trap \n          and is same as vmwVmTable vmwVmConfigFile. It is expressed as POSIX pathname.\"\n<br>OCTET STRING (0..255) \n   <br>"
+      },
+      "conditions" : [
+        {
+          "expr" : "",
+          "descr" : "vmID",
+          "fx" : "MATCH",
+          "v" : "v1"
+        },
+        {
+          "expr" : "",
+          "descr" : "vmConfigFile",
+          "fx" : "MATCH",
+          "v" : "v1"
+        }
+      ],
+      "vardata" : "vmID;vmConfigFile"
+    },
+    {
+      "subtype" : "VMWARE-TRAPS-MIB::vmHBLost",
+      "descr" : "PERDIDA DE HEATBEAT CON EL HOST",
+      "class" : "VMWARE",
+      "apptype" : "VIRTUAL.VMWARE",
+      "enterprise" : "ent.6876",
+      "tip" : {
+        "name" : "CNM-Info",
+        "descr" : "\"This trap is sent when a virtual machine detects a loss in guest heartbeat.\"\nv1: <strong>vmID</strong><br>\"This holds the same value as vmwVmVMID of the affected vm generating the trap.\n          to allow polling of the affected vm in vmwVmTable.\"\n<br>Integer32\n   <br>v2: <strong>vmConfigFile</strong><br>\"This is the path to the config file of the affected vm generating the trap \n          and is same as vmwVmTable vmwVmConfigFile. It is expressed as POSIX pathname.\"\n<br>OCTET STRING (0..255) \n   <br>"
+      },
+      "conditions" : [
+        {
+          "expr" : "",
+          "descr" : "vmID",
+          "fx" : "MATCH",
+          "v" : "v1"
+        },
+        {
+          "expr" : "",
+          "descr" : "vmConfigFile",
+          "fx" : "MATCH",
+          "v" : "v1"
+        }
+      ],
+      "vardata" : "vmID;vmConfigFile"
+    },
+    {
+      "subtype" : "VMWARE-TRAPS-MIB::vmPoweredOff",
+      "descr" : "MAQUINA VIRTUAL APAGADA",
+      "class" : "VMWARE",
+      "apptype" : "VIRTUAL.VMWARE",
+      "severity" : "1",
+      "enterprise" : "ent.6876",
+      "tip" : {
+        "name" : "CNM-Info",
+        "descr" : "\"This trap is sent when a virtual machine is powered OFF.\"\nv1: <strong>vmID</strong><br>\"This holds the same value as vmwVmVMID of the affected vm generating the trap.\n          to allow polling of the affected vm in vmwVmTable.\"\n<br>Integer32\n   <br>v2: <strong>vmConfigFile</strong><br>\"This is the path to the config file of the affected vm generating the trap \n          and is same as vmwVmTable vmwVmConfigFile. It is expressed as POSIX pathname.\"\n<br>OCTET STRING (0..255) \n   <br>"
+      },
+      "conditions" : [
+        {
+          "expr" : "",
+          "descr" : "vmID",
+          "fx" : "MATCH",
+          "v" : "v1"
+        },
+        {
+          "expr" : "",
+          "descr" : "vmConfigFile",
+          "fx" : "MATCH",
+          "v" : "v1"
+        }
+      ],
+      "vardata" : "vmID;vmConfigFile"
+    },
+    {
+      "subtype" : "VMWARE-TRAPS-MIB::vmPoweredOn",
+      "descr" : "MAQUINA VIRTUAL ARRANCADA",
+      "class" : "VMWARE",
+      "apptype" : "VIRTUAL.VMWARE",
+      "enterprise" : "ent.6876",
+      "tip" : {
+        "name" : "CNM-Info",
+        "descr" : "\"This trap is sent when a virtual machine is powered ON from a suspended \n        or a powered off state.\"\nv1: <strong>vmID</strong><br>\"This holds the same value as vmwVmVMID of the affected vm generating the trap.\n          to allow polling of the affected vm in vmwVmTable.\"\n<br>Integer32\n   <br>v2: <strong>vmConfigFile</strong><br>\"This is the path to the config file of the affected vm generating the trap \n          and is same as vmwVmTable vmwVmConfigFile. It is expressed as POSIX pathname.\"\n<br>OCTET STRING (0..255) \n   <br>"
+      },
+      "conditions" : [
+        {
+          "expr" : "",
+          "descr" : "vmID",
+          "fx" : "MATCH",
+          "v" : "v1"
+        },
+        {
+          "expr" : "",
+          "descr" : "vmConfigFile",
+          "fx" : "MATCH",
+          "v" : "v1"
+        }
+      ],
+      "vardata" : "vmID;vmConfigFile"
+    },
+    {
+      "subtype" : "VMWARE-TRAPS-MIB::vmSuspended",
+      "descr" : "MAQUINA VIRTUAL SUSPENDIDA",
+      "class" : "VMWARE",
+      "apptype" : "VIRTUAL.VMWARE",
+      "enterprise" : "ent.6876",
+      "tip" : {
+        "name" : "CNM-Info",
+        "descr" : "\"This trap is sent when a virtual machine is suspended.\"\nv1: <strong>vmID</strong><br>\"This holds the same value as vmwVmVMID of the affected vm generating the trap.\n          to allow polling of the affected vm in vmwVmTable.\"\n<br>Integer32\n   <br>v2: <strong>vmConfigFile</strong><br>\"This is the path to the config file of the affected vm generating the trap \n          and is same as vmwVmTable vmwVmConfigFile. It is expressed as POSIX pathname.\"\n<br>OCTET STRING (0..255) \n   <br>"
+      },
+      "conditions" : [
+        {
+          "expr" : "",
+          "descr" : "vmID",
+          "fx" : "MATCH",
+          "v" : "v1"
+        },
+        {
+          "expr" : "",
+          "descr" : "vmConfigFile",
+          "fx" : "MATCH",
+          "v" : "v1"
+        }
+      ],
+      "vardata" : "vmID;vmConfigFile"
+    }
+  ]
+}

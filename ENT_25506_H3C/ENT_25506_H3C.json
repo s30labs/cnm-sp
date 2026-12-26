@@ -1,0 +1,102 @@
+{
+  "version" : 4,
+  "plugin" : "ENT_25506_H3C",
+  "module" : "ENT_25506_H3C",
+  "defaults" : {
+    "class" : "H3C",
+    "apptype" : "NET.H3C",
+    "enterprise" : "25506"
+  },
+  "snmp" : [
+    {
+      "subtype" : "h3c_cpu_usage",
+      "descr" : "USO DE CPU",
+      "items" : "Uso de CPU (%)",
+      "oid" : ".1.3.6.1.4.1.25506.8.35.18.1.3.0",
+      "oidn" : "HH3C-LSW-DEV-ADM-MIB::hh3cLswSysCpuRatio.0",
+      "range" : "HH3C-LSW-DEV-ADM-MIB::hh3cLswSysCpuRatio.0",
+      "vlabel" : "percent",
+      "mtype" : "STD_AREA",
+      "tip" : "Mide: <strong>Uso de CPU (%)</strong> a partir de los siguientes atributos de la mib HH3C-LSW-DEV-ADM-MIB:<br><br><strong>HH3C-LSW-DEV-ADM-MIB::hh3cLswSysCpuRatio.0 (GAUGE):</strong> \"CPU usage of the system in accuracy of 1%, and the range of value is 1\n          to 100.\"\n"
+    },
+    {
+      "subtype" : "h3c_cpu_usage_slot",
+      "descr" : "USO DE CPU EN SLOT",
+      "items" : "Uso de CPU (%)",
+      "oid" : ".1.3.6.1.4.1.25506.8.35.18.4.3.1.4.IID",
+      "oidn" : "hh3cLswSlotCpuRatio.IID",
+      "get_iid" : "hh3cLswSlotDesc",
+      "range" : "HH3C-LSW-DEV-ADM-MIB::hh3cLswSlotTable",
+      "vlabel" : "num",
+      "mtype" : "STD_AREA",
+      "cfg" : "2",
+      "tip" : "Mide: <strong>Uso de CPU (%)</strong> a partir de los siguientes atributos de la mib HH3C-LSW-DEV-ADM-MIB:<br><br><strong>HH3C-LSW-DEV-ADM-MIB::hh3cLswSlotCpuRatio (GAUGE):</strong> \"CPU usage of the slot in accuracy of 1%, and the range of value is 1 to\n          100.\"\n"
+    },
+    {
+      "subtype" : "h3c_fan_status",
+      "descr" : "ESTADO DEL VENTILADOR",
+      "items" : "active|deactive|not installed|unsupported",
+      "oid" : ".1.3.6.1.4.1.25506.8.35.9.1.1.1.2.IID",
+      "oidn" : "hh3cDevMFanStatus.IID",
+      "get_iid" : "hh3cDevMFanNum",
+      "range" : "HH3C-LswDEVM-MIB::hh3cdevMFanStatusTable",
+      "esp" : "MAP(1)(1,0,0,0)|MAP(2)(0,1,0,0)|MAP(3)(0,0,1,0)|MAP(4)(0,0,0,1)",
+      "vlabel" : "estado",
+      "mtype" : "STD_SOLID",
+      "cfg" : "2",
+      "tip" : "Mide: <strong>active|deactive|not installed|unsupported</strong> a partir de los siguientes atributos de la mib HH3C-LswDEVM-MIB:<br><br><strong>HH3C-LswDEVM-MIB::hh3cDevMFanStatus (GAUGE):</strong> \" Fan status: active (1), deactive (2) not installed (3) and unsupported (4)\"\n"
+    },
+    {
+      "subtype" : "h3c_flash_space",
+      "descr" : "ESPACIO LIBRE EN FLASH",
+      "items" : "Free bytes|Total bytes",
+      "oid" : ".1.3.6.1.4.1.25506.2.5.1.1.4.1.1.5.IID|.1.3.6.1.4.1.25506.2.5.1.1.4.1.1.4.IID",
+      "oidn" : "hh3cFlhPartSpaceFree.IID|hh3cFlhPartSpace.IID",
+      "get_iid" : "hh3cFlhPartName",
+      "range" : "HH3C-FLASH-MAN-MIB::hh3cFlhPartitionTable",
+      "vlabel" : "bytes",
+      "cfg" : "2",
+      "include" : "0",
+      "tip" : "Mide: <strong>Free bytes|Total bytes</strong> a partir de los siguientes atributos de la mib HH3C-FLASH-MAN-MIB:<br><br><strong>HH3C-FLASH-MAN-MIB::hh3cFlhPartSpaceFree (GAUGE):</strong> \"The flash partitions free space.\"\n<strong>HH3C-FLASH-MAN-MIB::hh3cFlhPartSpace (GAUGE):</strong> \"\n                 The total space of the flash partition.\n                 The following should be satisfied:\n                 hh3cFlhPartSpace = n*hh3cFlhMinPartitionSize\n                 \"\n"
+    },
+    {
+      "subtype" : "h3c_flash_spacep",
+      "descr" : "ESPACIO LIBRE EN FLASH (%) ",
+      "items" : "Free space (%)",
+      "oid" : ".1.3.6.1.4.1.25506.2.5.1.1.4.1.1.5.IID|.1.3.6.1.4.1.25506.2.5.1.1.4.1.1.4.IID",
+      "oidn" : "hh3cFlhPartSpaceFree.IID|hh3cFlhPartSpace.IID",
+      "get_iid" : "hh3cFlhPartName",
+      "range" : "HH3C-FLASH-MAN-MIB::hh3cFlhPartitionTable",
+      "esp" : "(o1/o2)*100",
+      "vlabel" : "%",
+      "mtype" : "STD_AREA",
+      "cfg" : "2",
+      "tip" : "Mide: <strong>Free space (%)</strong> a partir de los siguientes atributos de la mib HH3C-FLASH-MAN-MIB:<br><br><strong>HH3C-FLASH-MAN-MIB::hh3cFlhPartSpaceFree (GAUGE):</strong> \"The flash partitions free space.\"\n<strong>HH3C-FLASH-MAN-MIB::hh3cFlhPartSpace (GAUGE):</strong> \"\n                 The total space of the flash partition.\n                 The following should be satisfied:\n                 hh3cFlhPartSpace = n*hh3cFlhMinPartitionSize\n                 \"\n"
+    },
+    {
+      "subtype" : "h3c_mem_usage",
+      "descr" : "USO DE MEMORIA",
+      "items" : "Uso de Memoria (%)",
+      "oid" : ".1.3.6.1.4.1.25506.8.35.18.1.16.0",
+      "oidn" : "HH3C-LSW-DEV-ADM-MIB::hh3cLswSysMemoryRatio.0",
+      "range" : "HH3C-LSW-DEV-ADM-MIB::hh3cLswSysMemoryRatio.0",
+      "vlabel" : "percent",
+      "mtype" : "STD_AREA",
+      "tip" : "Mide: <strong>Uso de Memoria (%)</strong> a partir de los siguientes atributos de la mib HH3C-LSW-DEV-ADM-MIB:<br><br><strong>HH3C-LSW-DEV-ADM-MIB::hh3cLswSysMemoryRatio.0 (GAUGE):</strong> \"The percentage of system memory in use.\n         Note that the system memory means the memory can be used by the software\n         platform.\n \n                                 hh3cLswSysMemoryUsed\n         hh3cLswSysMemoryRatio = --------------------\n                                  hh3cLswSysMemory\n \n         For the distributed device, it represents the memory used ratio on the\n         master slot.\"\n"
+    },
+    {
+      "subtype" : "h3c_power_status",
+      "descr" : "ESTADO DE LA FUENTE",
+      "items" : "active|deactive|not installed|unsupported",
+      "oid" : ".1.3.6.1.4.1.25506.8.35.9.1.2.1.2.IID",
+      "oidn" : "hh3cDevMPowerStatus.IID",
+      "get_iid" : "hh3cDevMPowerNum",
+      "range" : "HH3C-LswDEVM-MIB::hh3cdevMPowerStatusTable",
+      "esp" : "MAP(1)(1,0,0,0)|MAP(2)(0,1,0,0)|MAP(3)(0,0,1,0)|MAP(4)(0,0,0,1)",
+      "vlabel" : "num",
+      "mtype" : "STD_SOLID",
+      "cfg" : "2",
+      "tip" : "Mide: <strong>active|deactive|not installed|unsupported</strong> a partir de los siguientes atributos de la mib HH3C-LswDEVM-MIB:<br><br><strong>HH3C-LswDEVM-MIB::hh3cDevMPowerStatus (GAUGE):</strong> \" Power status: active (1), deactive (2) not installed (3) and unsupported    \"\n"
+    }
+  ]
+}
