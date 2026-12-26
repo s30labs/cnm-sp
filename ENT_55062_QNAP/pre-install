@@ -1,0 +1,16 @@
+#!/bin/bash
+# Generado por cnm-control plugin build: no editar; se cambia el descriptor (.json)
+# El plugin ENT_55062_QNAP necesita sus MIB en el appliance (/opt/cnm-mibs): sin ellas el asistente no detecta sus tablas.
+T=$(command -v snmptranslate || echo /opt/snmp/bin/snmptranslate)
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QTS-MIB::diskTable' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QTS-MIB::diskTable: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QTS-MIB::raidTable' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QTS-MIB::raidTable: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QTS-MIB::storagepoolTable' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QTS-MIB::storagepoolTable: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QTS-MIB::cpuTemperature.0' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QTS-MIB::cpuTemperature.0: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QTS-MIB::systemFanTable' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QTS-MIB::systemFanTable: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QUTSHERO-MIB::diskTable' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QUTSHERO-MIB::diskTable: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QUTSHERO-MIB::raidTable' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QUTSHERO-MIB::raidTable: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QUTSHERO-MIB::storagepoolTable' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QUTSHERO-MIB::storagepoolTable: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QUTSHERO-MIB::cpuTemperature.0' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QUTSHERO-MIB::cpuTemperature.0: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'QUTSHERO-MIB::systemFanTable' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce QUTSHERO-MIB::systemFanTable: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+$T -m +QTS-MIB:QUTSHERO-MIB:NAS-MIB -IR -On 'NAS-MIB::SystemPowerTable' >/dev/null 2>&1 || { echo "pre-install ENT_55062_QNAP: no se traduce NAS-MIB::SystemPowerTable: falta su MIB (QTS-MIB:QUTSHERO-MIB:NAS-MIB) en /opt/cnm-mibs"; exit 1; }
+exit 0

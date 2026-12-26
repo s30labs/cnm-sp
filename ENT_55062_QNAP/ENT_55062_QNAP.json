@@ -1,0 +1,330 @@
+{
+ "version": 4,
+ "plugin": "ENT_55062_QNAP",
+ "module": "ENT_55062_QNAP",
+ "mibs": [
+  "QTS-MIB",
+  "QUTSHERO-MIB",
+  "NAS-MIB"
+ ],
+ "defaults": {
+  "class": "QNAP",
+  "apptype": "HW.QNAP",
+  "enterprise": "55062"
+ },
+ "snmp": [
+  {
+   "subtype": "qnap_disk_status",
+   "descr": "ESTADO DE DISCO (QTS)",
+   "cfg": "2",
+   "items": "Good|Otro estado",
+   "oid": ".1.3.6.1.4.1.55062.1.10.2.1.7.IID",
+   "oidn": "QTS-MIB::diskStatus.IID",
+   "range": "QTS-MIB::diskTable",
+   "get_iid": "QTS-MIB::diskID",
+   "esp": "MAPS(\"Good\")(1,0)|MAPS(*)(0,1)",
+   "vlabel": "estado",
+   "mtype": "STD_SOLID",
+   "itil_type": "4",
+   "monitors": [
+    {
+     "cause": "Disco en un estado distinto de Good",
+     "expr": "v2=1",
+     "severity": "1"
+    }
+   ],
+   "tip": "Estado del disco (QTS-MIB::diskStatus); cada instancia es un disco, con su numero (diskID) como etiqueta. Good es el estado normal; cualquier otro texto cuenta como Otro estado."
+  },
+  {
+   "subtype": "qnap_disk_temp",
+   "descr": "TEMPERATURA DE DISCO (QTS)",
+   "cfg": "2",
+   "items": "Temperatura (C)",
+   "oid": ".1.3.6.1.4.1.55062.1.10.2.1.8.IID",
+   "oidn": "QTS-MIB::diskTemperature.IID",
+   "range": "QTS-MIB::diskTable",
+   "get_iid": "QTS-MIB::diskID",
+   "vlabel": "grados C",
+   "mtype": "STD_BASE",
+   "monitors": [
+    {
+     "cause": "Temperatura de disco alta",
+     "expr": "v1>60:v1>55",
+     "severity": "1"
+    }
+   ],
+   "tip": "Temperatura de cada disco en grados centigrados (QTS-MIB::diskTemperature)."
+  },
+  {
+   "subtype": "qnap_raid_status",
+   "descr": "ESTADO DE RAID (QTS)",
+   "cfg": "2",
+   "items": "Ready|Otro estado",
+   "oid": ".1.3.6.1.4.1.55062.1.10.5.1.4.IID",
+   "oidn": "QTS-MIB::raidStatus.IID",
+   "range": "QTS-MIB::raidTable",
+   "get_iid": "QTS-MIB::raidName",
+   "esp": "MAPS(\"Ready\")(1,0)|MAPS(*)(0,1)",
+   "vlabel": "estado",
+   "mtype": "STD_SOLID",
+   "itil_type": "4",
+   "monitors": [
+    {
+     "cause": "RAID en un estado distinto de Ready",
+     "expr": "v2=1",
+     "severity": "1"
+    }
+   ],
+   "tip": "Estado de cada RAID (QTS-MIB::raidStatus). Ready es el estado normal; cualquier otro texto cuenta como Otro estado."
+  },
+  {
+   "subtype": "qnap_pool_usage",
+   "descr": "OCUPACION DE POOL (QTS)",
+   "cfg": "2",
+   "items": "Ocupacion (%)",
+   "oid": ".1.3.6.1.4.1.55062.1.10.7.1.3.IID|.1.3.6.1.4.1.55062.1.10.7.1.4.IID",
+   "oidn": "QTS-MIB::storagepoolCapacity.IID|QTS-MIB::storagepoolFreeSize.IID",
+   "range": "QTS-MIB::storagepoolTable",
+   "get_iid": "QTS-MIB::storagepoolID",
+   "esp": "100*(o1-o2)/o1",
+   "vlabel": "%",
+   "mtype": "STD_BASE",
+   "monitors": [
+    {
+     "cause": "Ocupacion de pool alta",
+     "expr": "v1>95:v1>90",
+     "severity": "1"
+    }
+   ],
+   "tip": "Porcentaje ocupado de cada pool: 100*(capacidad-libre)/capacidad (QTS-MIB::storagepoolCapacity y storagepoolFreeSize)."
+  },
+  {
+   "subtype": "qnap_pool_status",
+   "descr": "ESTADO DE POOL (QTS)",
+   "cfg": "2",
+   "items": "ready(0)|warning(-1)|notReady(-2)|error(-3)",
+   "oid": ".1.3.6.1.4.1.55062.1.10.7.1.5.IID",
+   "oidn": "QTS-MIB::storagepoolStatus.IID",
+   "range": "QTS-MIB::storagepoolTable",
+   "get_iid": "QTS-MIB::storagepoolID",
+   "esp": "MAP(0)(1,0,0,0)|MAP(-1)(0,1,0,0)|MAP(-2)(0,0,1,0)|MAP(-3)(0,0,0,1)",
+   "vlabel": "estado",
+   "mtype": "STD_SOLID",
+   "itil_type": "4",
+   "monitors": [
+    {
+     "cause": "Pool en un estado distinto de ready",
+     "expr": "v4=1:v3=1:v2=1",
+     "severity": "1"
+    }
+   ],
+   "tip": "Estado de cada pool (QTS-MIB::storagepoolStatus)."
+  },
+  {
+   "subtype": "qnap_temperature",
+   "descr": "TEMPERATURA DE CPU Y SISTEMA (QTS)",
+   "cfg": "1",
+   "items": "CPU (C)|Sistema (C)",
+   "oid": ".1.3.6.1.4.1.55062.1.12.10.0|.1.3.6.1.4.1.55062.1.12.11.0",
+   "oidn": "QTS-MIB::cpuTemperature.0|QTS-MIB::systemTemperature.0",
+   "range": "QTS-MIB::cpuTemperature.0",
+   "vlabel": "grados C",
+   "mtype": "STD_BASE",
+   "monitors": [
+    {
+     "cause": "Temperatura de CPU o del sistema alta",
+     "expr": "v1>85||v2>60:v1>75||v2>50",
+     "severity": "1"
+    }
+   ],
+   "tip": "Temperatura de la CPU y del sistema en grados centigrados (QTS-MIB::cpuTemperature y systemTemperature)."
+  },
+  {
+   "subtype": "qnap_fan_speed",
+   "descr": "VELOCIDAD DE VENTILADOR (QTS)",
+   "cfg": "2",
+   "items": "Velocidad (rpm)",
+   "oid": ".1.3.6.1.4.1.55062.1.12.9.1.3.IID",
+   "oidn": "QTS-MIB::sysFanSpeed.IID",
+   "range": "QTS-MIB::systemFanTable",
+   "get_iid": "QTS-MIB::sysFanDescr",
+   "vlabel": "rpm",
+   "mtype": "STD_BASE",
+   "monitors": [
+    {
+     "cause": "Ventilador parado",
+     "expr": "v1<100",
+     "severity": "1"
+    }
+   ],
+   "tip": "Velocidad de cada ventilador en rpm (QTS-MIB::sysFanSpeed)."
+  },
+  {
+   "subtype": "qnaph_disk_status",
+   "descr": "ESTADO DE DISCO (QuTS hero)",
+   "cfg": "2",
+   "items": "Good|Otro estado",
+   "oid": ".1.3.6.1.4.1.55062.2.10.2.1.7.IID",
+   "oidn": "QUTSHERO-MIB::diskStatus.IID",
+   "range": "QUTSHERO-MIB::diskTable",
+   "get_iid": "QUTSHERO-MIB::diskID",
+   "esp": "MAPS(\"Good\")(1,0)|MAPS(*)(0,1)",
+   "vlabel": "estado",
+   "mtype": "STD_SOLID",
+   "itil_type": "4",
+   "monitors": [
+    {
+     "cause": "Disco en un estado distinto de Good",
+     "expr": "v2=1",
+     "severity": "1"
+    }
+   ],
+   "tip": "Estado del disco (QUTSHERO-MIB::diskStatus); cada instancia es un disco, con su numero (diskID) como etiqueta. Good es el estado normal; cualquier otro texto cuenta como Otro estado."
+  },
+  {
+   "subtype": "qnaph_disk_temp",
+   "descr": "TEMPERATURA DE DISCO (QuTS hero)",
+   "cfg": "2",
+   "items": "Temperatura (C)",
+   "oid": ".1.3.6.1.4.1.55062.2.10.2.1.8.IID",
+   "oidn": "QUTSHERO-MIB::diskTemperature.IID",
+   "range": "QUTSHERO-MIB::diskTable",
+   "get_iid": "QUTSHERO-MIB::diskID",
+   "vlabel": "grados C",
+   "mtype": "STD_BASE",
+   "monitors": [
+    {
+     "cause": "Temperatura de disco alta",
+     "expr": "v1>60:v1>55",
+     "severity": "1"
+    }
+   ],
+   "tip": "Temperatura de cada disco en grados centigrados (QUTSHERO-MIB::diskTemperature)."
+  },
+  {
+   "subtype": "qnaph_raid_status",
+   "descr": "ESTADO DE RAID (QuTS hero)",
+   "cfg": "2",
+   "items": "Ready|Otro estado",
+   "oid": ".1.3.6.1.4.1.55062.2.10.5.1.4.IID",
+   "oidn": "QUTSHERO-MIB::raidStatus.IID",
+   "range": "QUTSHERO-MIB::raidTable",
+   "get_iid": "QUTSHERO-MIB::raidName",
+   "esp": "MAPS(\"Ready\")(1,0)|MAPS(*)(0,1)",
+   "vlabel": "estado",
+   "mtype": "STD_SOLID",
+   "itil_type": "4",
+   "monitors": [
+    {
+     "cause": "RAID en un estado distinto de Ready",
+     "expr": "v2=1",
+     "severity": "1"
+    }
+   ],
+   "tip": "Estado de cada RAID (QUTSHERO-MIB::raidStatus). Ready es el estado normal; cualquier otro texto cuenta como Otro estado."
+  },
+  {
+   "subtype": "qnaph_pool_usage",
+   "descr": "OCUPACION DE POOL (QuTS hero)",
+   "cfg": "2",
+   "items": "Ocupacion (%)",
+   "oid": ".1.3.6.1.4.1.55062.2.10.7.1.3.IID|.1.3.6.1.4.1.55062.2.10.7.1.4.IID",
+   "oidn": "QUTSHERO-MIB::storagepoolCapacity.IID|QUTSHERO-MIB::storagepoolFreeSize.IID",
+   "range": "QUTSHERO-MIB::storagepoolTable",
+   "get_iid": "QUTSHERO-MIB::storagepoolID",
+   "esp": "100*(o1-o2)/o1",
+   "vlabel": "%",
+   "mtype": "STD_BASE",
+   "monitors": [
+    {
+     "cause": "Ocupacion de pool alta",
+     "expr": "v1>95:v1>90",
+     "severity": "1"
+    }
+   ],
+   "tip": "Porcentaje ocupado de cada pool: 100*(capacidad-libre)/capacidad (QUTSHERO-MIB::storagepoolCapacity y storagepoolFreeSize)."
+  },
+  {
+   "subtype": "qnaph_pool_status",
+   "descr": "ESTADO DE POOL (QuTS hero)",
+   "cfg": "2",
+   "items": "ready(0)|warning(-1)|notReady(-2)|error(-3)",
+   "oid": ".1.3.6.1.4.1.55062.2.10.7.1.5.IID",
+   "oidn": "QUTSHERO-MIB::storagepoolStatus.IID",
+   "range": "QUTSHERO-MIB::storagepoolTable",
+   "get_iid": "QUTSHERO-MIB::storagepoolID",
+   "esp": "MAP(0)(1,0,0,0)|MAP(-1)(0,1,0,0)|MAP(-2)(0,0,1,0)|MAP(-3)(0,0,0,1)",
+   "vlabel": "estado",
+   "mtype": "STD_SOLID",
+   "itil_type": "4",
+   "monitors": [
+    {
+     "cause": "Pool en un estado distinto de ready",
+     "expr": "v4=1:v3=1:v2=1",
+     "severity": "1"
+    }
+   ],
+   "tip": "Estado de cada pool (QUTSHERO-MIB::storagepoolStatus)."
+  },
+  {
+   "subtype": "qnaph_temperature",
+   "descr": "TEMPERATURA DE CPU Y SISTEMA (QuTS hero)",
+   "cfg": "1",
+   "items": "CPU (C)|Sistema (C)",
+   "oid": ".1.3.6.1.4.1.55062.2.12.10.0|.1.3.6.1.4.1.55062.2.12.11.0",
+   "oidn": "QUTSHERO-MIB::cpuTemperature.0|QUTSHERO-MIB::systemTemperature.0",
+   "range": "QUTSHERO-MIB::cpuTemperature.0",
+   "vlabel": "grados C",
+   "mtype": "STD_BASE",
+   "monitors": [
+    {
+     "cause": "Temperatura de CPU o del sistema alta",
+     "expr": "v1>85||v2>60:v1>75||v2>50",
+     "severity": "1"
+    }
+   ],
+   "tip": "Temperatura de la CPU y del sistema en grados centigrados (QUTSHERO-MIB::cpuTemperature y systemTemperature)."
+  },
+  {
+   "subtype": "qnaph_fan_speed",
+   "descr": "VELOCIDAD DE VENTILADOR (QuTS hero)",
+   "cfg": "2",
+   "items": "Velocidad (rpm)",
+   "oid": ".1.3.6.1.4.1.55062.2.12.9.1.3.IID",
+   "oidn": "QUTSHERO-MIB::sysFanSpeed.IID",
+   "range": "QUTSHERO-MIB::systemFanTable",
+   "get_iid": "QUTSHERO-MIB::sysFanDescr",
+   "vlabel": "rpm",
+   "mtype": "STD_BASE",
+   "monitors": [
+    {
+     "cause": "Ventilador parado",
+     "expr": "v1<100",
+     "severity": "1"
+    }
+   ],
+   "tip": "Velocidad de cada ventilador en rpm (QUTSHERO-MIB::sysFanSpeed)."
+  },
+  {
+   "subtype": "qnap_power_status",
+   "descr": "ESTADO DE FUENTE DE ALIMENTACION",
+   "cfg": "2",
+   "items": "ok(0)|fail(-1)",
+   "oid": ".1.3.6.1.4.1.24681.1.4.1.1.1.1.3.2.1.4.IID",
+   "oidn": "NAS-MIB::QnapPowerStatus.IID",
+   "range": "NAS-MIB::SystemPowerTable",
+   "esp": "MAP(0)(1,0)|MAP(-1)(0,1)",
+   "vlabel": "estado",
+   "mtype": "STD_SOLID",
+   "itil_type": "4",
+   "monitors": [
+    {
+     "cause": "Fuente de alimentacion en fallo",
+     "expr": "v2=1",
+     "severity": "1"
+    }
+   ],
+   "tip": "Estado de cada fila de la tabla de fuentes de QNAP (NAS-MIB::QnapPowerStatus). La tabla incluye tambien los recintos BOOT y USB, que no son fuentes y valen siempre ok."
+  }
+ ]
+}

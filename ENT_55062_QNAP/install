@@ -1,0 +1,11 @@
+#!/bin/bash
+#-------------------------------------------------------------------------------------------
+# Instalacion del plugin /opt/cnm-sp/ENT_55062_QNAP
+#-------------------------------------------------------------------------------------------
+
+[ -f /opt/cnm-sp/ENT_55062_QNAP/pre-install ] && { /opt/cnm-sp/ENT_55062_QNAP/pre-install || exit $?; }
+
+/update/db/db-manage.php -p /opt/cnm-sp/ENT_55062_QNAP || exit $?
+
+[ -f /opt/cnm-sp/ENT_55062_QNAP/post-install ] && exec /opt/cnm-sp/ENT_55062_QNAP/post-install
+exit 0
