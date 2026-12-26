@@ -35,6 +35,11 @@
             'custom' => '0'
       );
       $SUPPORT_PACK[]=array(
+            'subtype' => 'hw_qnap',  'name'=>'100.Infraestructura Fisica - QNAP NAS',
+            'description'=>'',
+            'custom' => '0'
+      );
+      $SUPPORT_PACK[]=array(
             'subtype' => 'virtual_vmware',  'name'=>'101.Infraestructura Virtual - VMWare',
             'description'=>'',
             'custom' => '0'

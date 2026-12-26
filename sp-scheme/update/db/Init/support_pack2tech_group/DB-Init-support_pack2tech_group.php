@@ -36,6 +36,10 @@
       );
 
       $SUPPORT_PACK2TECH_GROUP[]=array(
+            'subtype' => 'hw_qnap', 'name'=>'HW.QNAP',
+      );
+
+      $SUPPORT_PACK2TECH_GROUP[]=array(
             'subtype' => 'hw_dell', 'name'=>'HW.DELL',
       );
 

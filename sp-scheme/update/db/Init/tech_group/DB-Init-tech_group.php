@@ -173,4 +173,40 @@
       $TECH_GROUP[]=array(
             'name'=>'USER', 'description'=>'', 'custom' => '0'
       );
+      $TECH_GROUP[]=array(
+            'name'=>'HW.QNAP', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'HW.ZFS', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'NET.NETSCALER', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'NET.ONEACCESS', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'NET.ARBOR', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'NET.BRIDGE-MIB', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'NET.ENT_SENSOR-MIB', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'NET.PALO_ALTO', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'SO.DOCKER', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'APP-WEB', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'RED', 'description'=>'', 'custom' => '0'
+      );
+      $TECH_GROUP[]=array(
+            'name'=>'app.generic', 'description'=>'', 'custom' => '0'
+      );
 ?>
