@@ -133,6 +133,6 @@ $TIPS[]=array(
 	'date' => '',
 	'tip_class' => '1',
 	'name' => 'Descripcion',
-	'descr' => 'Estado de cada fila de la tabla de fuentes de QNAP (NAS-MIB::QnapPowerStatus). La tabla incluye tambien los recintos BOOT y USB, que no son fuentes y valen siempre ok.',
+	'descr' => 'Estado de cada fila de la tabla de fuentes de QNAP (NAS-MIB::QnapPowerStatus). La tabla incluye tambien los recintos BOOT y USB, que no son fuentes y valen siempre ok. Cada fila se nombra por QnapPowerIndex: QnapPowerID se repite entre recintos.',
 );
 ?>

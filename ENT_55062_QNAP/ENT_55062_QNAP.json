@@ -313,7 +313,7 @@
    "oid": ".1.3.6.1.4.1.24681.1.4.1.1.1.1.3.2.1.4.IID",
    "oidn": "NAS-MIB::QnapPowerStatus.IID",
    "range": "NAS-MIB::SystemPowerTable",
-   "get_iid": "NAS-MIB::QnapPowerID",
+   "get_iid": "NAS-MIB::QnapPowerIndex",
    "esp": "MAP(0)(1,0,0)|MAP(1)(0,1,0)|MAP(-1)(0,0,1)",
    "vlabel": "estado",
    "mtype": "STD_SOLID",
@@ -325,7 +325,7 @@
      "severity": "1"
     }
    ],
-   "tip": "Estado de cada fila de la tabla de fuentes de QNAP (NAS-MIB::QnapPowerStatus). La tabla incluye tambien los recintos BOOT y USB, que no son fuentes y valen siempre ok."
+   "tip": "Estado de cada fila de la tabla de fuentes de QNAP (NAS-MIB::QnapPowerStatus). La tabla incluye tambien los recintos BOOT y USB, que no son fuentes y valen siempre ok. Cada fila se nombra por QnapPowerIndex: QnapPowerID se repite entre recintos."
   }
  ]
 }
