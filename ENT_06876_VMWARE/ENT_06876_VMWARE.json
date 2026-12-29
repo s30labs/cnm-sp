@@ -16,7 +16,7 @@
       "descr" : "MEMORIA CONFIGURADA EN VM",
       "items" : "vmwVmMemSize",
       "oid" : ".1.3.6.1.4.1.6876.2.1.1.5.IID",
-      "oidn" : "VMWARE-VMINFO-MIB::vmwVmMemSize.IID",
+      "oidn" : "vmwVmMemSize.IID",
       "range" : "VMWARE-VMINFO-MIB::vmwVmTable",
       "tip" : "Mide: <strong>vmwVmMemSize</strong> a partir de los siguientes atributos de la mib VMWARE-VMINFO-MIB:<br><br><strong>VMWARE-VMINFO-MIB::vmwVmMemSize (GAUGE):</strong> \"Memory configured for this virtual machine. \n                  Memory > MAX Integer32 is reported as max integer32.\n                 VIM Property: memoryMB\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=config%2ehardware\"\n"
     },
@@ -25,7 +25,7 @@
       "descr" : "MEMORIA GLOBAL DE TODAS LAS VM",
       "items" : "running|notRunning",
       "oid" : ".1.3.6.1.4.1.6876.2.1.1.8.IID|.1.3.6.1.4.1.6876.2.1.1.5.IID",
-      "oidn" : "VMWARE-VMINFO-MIB::vmwVmGuestState.IID|VMWARE-VMINFO-MIB::vmwVmMemSize.IID",
+      "oidn" : "vmwVmGuestState.IID|vmwVmMemSize.IID",
       "range" : "VMWARE-VMINFO-MIB::vmwVmTable",
       "esp" : "TABLE(SUM)(\"running\")|TABLE(SUM)(\"notRunning\")",
       "tip" : "Mide: <strong>running|notRunning</strong> a partir de los siguientes atributos de la mib VMWARE-VMINFO-MIB:<br><br><strong>VMWARE-VMINFO-MIB::vmwVmGuestState (GAUGE):</strong> \"Operation mode of guest operating system. Values include:\n                   running  - Guest is running normally.\n                   shuttingdown - Guest has a pending shutdown command.\n                   resetting - Guest has a pending reset command.\n                   standby - Guest has a pending standby command.\n                   notrunning - Guest is not running.\n                   unknown - Guest information is not available.\n                 VIM Property: guestState\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=guest\"\n<strong>VMWARE-VMINFO-MIB::vmwVmMemSize (GAUGE):</strong> \"Memory configured for this virtual machine. \n                  Memory > MAX Integer32 is reported as max integer32.\n                 VIM Property: memoryMB\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=config%2ehardware\"\n"
@@ -35,7 +35,7 @@
       "descr" : "ESTADO GLOBAL DE TODAS LAS VM",
       "items" : "running|notRunning",
       "oid" : ".1.3.6.1.4.1.6876.2.1.1.8.IID",
-      "oidn" : "VMWARE-VMINFO-MIB::vmwVmGuestState.IID",
+      "oidn" : "vmwVmGuestState.IID",
       "range" : "VMWARE-VMINFO-MIB::vmwVmTable",
       "esp" : "TABLE(MATCH)(\"running\")|TABLE(MATCH)(\"notRunning\")",
       "tip" : "Mide: <strong>running|notRunning</strong> a partir de los siguientes atributos de la mib VMWARE-VMINFO-MIB:<br><br><strong>VMWARE-VMINFO-MIB::vmwVmGuestState (GAUGE):</strong> \"Operation mode of guest operating system. Values include:\n                   running  - Guest is running normally.\n                   shuttingdown - Guest has a pending shutdown command.\n                   resetting - Guest has a pending reset command.\n                   standby - Guest has a pending standby command.\n                   notrunning - Guest is not running.\n                   unknown - Guest information is not available.\n                 VIM Property: guestState\n                 MOB: https://esx.example.com/mob/?moid=vmwVmIdx&doPath=guest\"\n"
@@ -45,7 +45,7 @@
       "descr" : "ESTADO DE VM",
       "items" : "running|notRunning",
       "oid" : ".1.3.6.1.4.1.6876.2.1.1.8.IID",
-      "oidn" : "VMWARE-VMINFO-MIB::vmwVmGuestState.IID",
+      "oidn" : "vmwVmGuestState.IID",
       "range" : "VMWARE-VMINFO-MIB::vmwVmTable",
       "esp" : "MAPS(\"running\")(1,0)|MAPS(\"notRunning\")(0,1)",
       "mtype" : "STD_SOLID",

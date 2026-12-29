@@ -64,7 +64,7 @@
             'items' => 'oacCellSignalStrength|oacCellRSRQ|oacCellRSRP|oacCellSNR',
             'oid' => '.1.3.6.1.4.1.13191.10.3.9.2.1.41.IID|.1.3.6.1.4.1.13191.10.3.9.2.1.43.IID|.1.3.6.1.4.1.13191.10.3.9.2.1.44.IID|.1.3.6.1.4.1.13191.10.3.9.2.1.45.IID',
             'get_iid' => 'ONEACCESS-CELLULAR-MIB::oacCellModuleIndex',
-            'oidn' => 'ONEACCESS-CELLULAR-MIB::oacCellSignalStrength.IID|ONEACCESS-CELLULAR-MIB::oacCellRSRQ.IID|ONEACCESS-CELLULAR-MIB::oacCellRSRP.IID|ONEACCESS-CELLULAR-MIB::oacCellSNR.IID',
+            'oidn' => 'oacCellSignalStrength.IID|oacCellRSRQ.IID|oacCellRSRP.IID|oacCellSNR.IID',
             'oid_info' => '',
             'module' => 'mod_snmp_get',
             'mtype' => 'STD_ANAL',
