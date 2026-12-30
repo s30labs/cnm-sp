@@ -176,8 +176,8 @@
       "get_iid" : "NS-ROOT-MIB::vsvrName",
       "range" : "NS-ROOT-MIB::vserverTable",
       "params" : "[{\"key\":\"iid_mode\",\"value\":\"ascii\"}]",
-      "esp" : "o1*8|o2*8",
-      "vlabel" : "num",
+      "vlabel" : "bits/seg",
+      "mtype" : "STD_TRAFFIC",
       "mode" : "COUNTER",
       "cfg" : "2",
       "tip" : "Mide: <strong>vsvrTotalRequestBytes|vsvrTotalResponseBytes</strong> a partir de los siguientes atributos de la mib NS-ROOT-MIB:<br><br><strong>NS-ROOT-MIB::vsvrTotalRequestBytes (COUNTER):</strong> \"Total number of request bytes received on this service or virtual server.\"\n<strong>NS-ROOT-MIB::vsvrTotalResponseBytes (COUNTER):</strong> \"Number of response bytes received by this service or virtual server.\"\n"
